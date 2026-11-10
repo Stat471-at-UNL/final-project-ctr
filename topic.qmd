@@ -3,41 +3,19 @@ title: "Topic"
 format: html
 editor: visual
 ---
+
 Topic: Which game statistics and team statistics are most influential in predicting a win or loss in college football.
 
 Group members: Rayne Aurit, Tyler Brown, Colton Haight
 
-Data set links:
-https://www.sports-reference.com/cfb/years/2024-standings.html
-https://www.sports-reference.com/cfb/years/2025-standings.html
-https://www.sports-reference.com/cfb/years/2026-standings.html
+Data set links: https://www.sports-reference.com/cfb/years/2024-standings.html https://www.sports-reference.com/cfb/years/2025-standings.html https://www.sports-reference.com/cfb/years/2026-standings.html
 
-Motivation for topic:
-From our team all being college football fans our motivation for this topic is to see which statistics impacts and predicts a college football teams chances of getting win or loss.
+Motivation for topic: From our team all being college football fans our motivation for this topic is to see which statistics impacts and predicts a college football teams chances of getting win or loss.
 
-Plan of Work:
-1. Find cfb data from over the last 3 years and identify the right links and tables to scrape
-2. Save the URLs to a variable in R and get User Agent
-3. We are going to scrape sports reference college football standings pages for the 3 years.
-  - Make a function to go through the tables
-  - use Sys.sleep(1) to make to not overload the server
-4. For the scarping code see below what will go into the function
-  - req <- request(url) |>
-        req_user_agent(ua)
-  - resp <- req_perform(req)
-  - doc <- resp_body_html(resp)
-  - tables <- doc |>
-        html_elements("table") |>
-        html_table()
-  - return(tables)
-5. Save the data from the scrape into variables for the tables and years
-6. Use data cleaning techniques discussed in class ot clean and tidy the data to be usable
+Plan of Work: 1. Find cfb data from over the last 3 years and identify the right links and tables to scrape 2. Save the URLs to a variable in R and get User Agent 3. We are going to scrape sports reference college football standings pages for the 3 years. - Make a function to go through the tables - use Sys.sleep(1) to make to not overload the server 4. For the scarping code see below what will go into the function - req \<- request(url) \|\> req_user_agent(ua) - resp \<- req_perform(req) - doc \<- resp_body_html(resp) - tables \<- doc \|\> html_elements("table") \|\> html_table() - return(tables) 5. Save the data from the scrape into variables for the tables and years 6. Use data cleaning techniques discussed in class to clean and tidy the data to be usable. We will then carry out an analysis with some visualizations of the data and possibly create some sort of a model.
 
-Create a file `topic.qmd` that 
-includes 
+Create a file `topic.qmd` that includes
 
-1. a motivation of your topic, 
-2. a description of your plan of work. Please provide as much detail as you can,
-3. a team name and a list of all members on your team
-
-
+1.  a motivation of your topic,
+2.  a description of your plan of work. Please provide as much detail as you can,
+3.  a team name and a list of all members on your team
