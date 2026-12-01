@@ -35,6 +35,155 @@ format: html
 
 - Save the output from the scrape into different variables per table.
 
+Code for Data to Join
+
+```{r}
+cfb_2024 <- read.csv("sportsref_2024_cfb.csv")
+
+cfb_2024 <- cfb_2024|>
+  slice(-1)
+
+cfb_2024 <- cfb_2024|>
+  rename(
+    Rk = X,
+    School = X.1,
+    Conf = X.2,
+    "Overall W" = Overall,
+    "Overall L" = X.3,
+    "Overall Pct" = X.4,
+    "Conference W" = Conference,
+    "Conference L" = X.5,
+    "Conference Pct" = X.6,
+    "Off Points Per Game" = Points.Per.Game,
+    "Def Points Per Game" = X.7,
+    SOS = X.8,
+    "AP Pre" = Polls,
+    "AP High" = X.9,
+    "AP Rank" = X.10,
+    Notes = X.11
+  ) |>
+  mutate(
+    Season = 2024
+  )
+
+cfb_2024 <- cfb_2024 |>
+  mutate(
+    Rk = as.numeric(Rk),
+    `Overall W` = as.numeric(`Overall W`),
+    `Overall L` = as.numeric(`Overall L`),
+    `Overall Pct` = as.numeric(`Overall Pct`),
+    `Conference W` = as.numeric(`Conference W`),
+    `Conference L` = as.numeric(`Conference L`),
+    `Conference Pct` = as.numeric(`Conference Pct`),
+    `Off Points Per Game` = as.numeric(`Off Points Per Game`),
+    `Def Points Per Game` = as.numeric(`Def Points Per Game`),
+    SRS = as.numeric(SRS),
+    SOS = as.numeric(SOS),
+    `AP Pre` = as.numeric(`AP Pre`),
+    `AP High` = as.numeric(`AP High`),
+    `AP Rank` = as.numeric(`AP Rank`)
+  )
+  
+
+cfb_2025 <- read.csv("sportsref_2025_cfb.csv")
+
+cfb_2025 <- cfb_2025|>
+  slice(-1)
+
+cfb_2025 <- cfb_2025|>
+  rename(
+    Rk = X,
+    School = X.1,
+    Conf = X.2,
+    "Overall W" = Overall,
+    "Overall L" = X.3,
+    "Overall Pct" = X.4,
+    "Conference W" = Conference,
+    "Conference L" = X.5,
+    "Conference Pct" = X.6,
+    "Off Points Per Game" = Points.Per.Game,
+    "Def Points Per Game" = X.7,
+    SOS = X.8,
+    "AP Pre" = Polls,
+    "AP High" = X.9,
+    "AP Rank" = X.10,
+    Notes = X.11
+  ) |>
+  mutate(
+    Season = 2025
+  )
+
+cfb_2025 <- cfb_2025|>
+  mutate(
+    Rk = as.numeric(Rk),
+    `Overall W` = as.numeric(`Overall W`),
+    `Overall L` = as.numeric(`Overall L`),
+    `Overall Pct` = as.numeric(`Overall Pct`),
+    `Conference W` = as.numeric(`Conference W`),
+    `Conference L` = as.numeric(`Conference L`),
+    `Conference Pct` = as.numeric(`Conference Pct`),
+    `Off Points Per Game` = as.numeric(`Off Points Per Game`),
+    `Def Points Per Game` = as.numeric(`Def Points Per Game`),
+    SRS = as.numeric(SRS),
+    SOS = as.numeric(SOS),
+    `AP Pre` = as.numeric(`AP Pre`),
+    `AP High` = as.numeric(`AP High`),
+    `AP Rank` = as.numeric(`AP Rank`)
+  )
+
+cfb_2026 <- read.csv("sportsref_2026_cfb.csv")
+
+cfb_2026 <- cfb_2026|>
+  slice(-1)
+
+cfb_2026 <- cfb_2026|>
+  rename(
+    Rk = X,
+    School = X.1,
+    Conf = X.2,
+    "Overall W" = Overall,
+    "Overall L" = X.3,
+    "Overall Pct" = X.4,
+    "Conference W" = Conference,
+    "Conference L" = X.5,
+    "Conference Pct" = X.6,
+    "Off Points Per Game" = Points.Per.Game,
+    "Def Points Per Game" = X.7,
+    SOS = X.8,
+    "AP Pre" = Polls,
+    "AP High" = X.9,
+    "AP Rank" = X.10,
+    Notes = X.11
+  ) |>
+  mutate(
+    Season = 2026
+  )
+
+cfb_2026 <- cfb_2026|>
+  mutate(
+    Rk = as.numeric(Rk),
+    `Overall W` = as.numeric(`Overall W`),
+    `Overall L` = as.numeric(`Overall L`),
+    `Overall Pct` = as.numeric(`Overall Pct`),
+    `Conference W` = as.numeric(`Conference W`),
+    `Conference L` = as.numeric(`Conference L`),
+    `Conference Pct` = as.numeric(`Conference Pct`),
+    `Off Points Per Game` = as.numeric(`Off Points Per Game`),
+    `Def Points Per Game` = as.numeric(`Def Points Per Game`),
+    SRS = as.numeric(SRS),
+    SOS = as.numeric(SOS),
+    `AP Pre` = as.numeric(`AP Pre`),
+    `AP High` = as.numeric(`AP High`),
+    `AP Rank` = as.numeric(`AP Rank`)
+  )
+
+cfb_2024
+cfb_2025
+cfb_2026
+
+```
+
+
 **Code for Data Scraping:**
 
 ```{r}
