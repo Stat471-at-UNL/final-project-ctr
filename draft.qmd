@@ -1,0 +1,97 @@
+---
+title: "draft"
+format: html
+---
+
+# Outline
+
+## 1. Intro and Motivation
+
+- Topic: Which game statistics and team statistics are most influential in predicting a win or loss in college football.
+
+- Motivation: From our time all being college football fans, our motivation for this topic is to see which statistics impacts and predicts a college football teams chances of getting a win or a loss. Oftentimes, people quote game statistics.
+
+- R Packages: tidyverse, httr2, rvest
+
+## 2. Data Collection/Scraping
+
+- College football data from 2024 - 2026 seasons
+
+- Data Sources:
+
+  - [2024 Season](https://www.sports-reference.com/cfb/years/2024-standings.html)
+
+  - [2025 Season](https://www.sports-reference.com/cfb/years/2025-standings.html)
+
+  - [2026 Season](https://www.sports-reference.com/cfb/years/2026-standings.html)
+
+- Save URLs into one variable.
+
+- Get user agent to be able to scrape.
+
+- Create a function to get the tables from the URLs into R via scraping.
+
+  - Use Sys.sleep(1) to wait 1 second between requests to not overload the server and follow the robots.txt for the site.
+
+- Save the output from the scrape into different variables per table.
+
+**Code for Data Scraping:**
+
+```{r}
+library(httr2)
+
+ua <- "put your user agent here"
+
+url <- "https://www.sports-reference.com/cfb/years/2024-standings.html"
+
+resp <- request(url) |>
+  req_user_agent(ua) |>
+  req_error(is_error = function(resp) FALSE) |>
+  req_perform()
+
+resp_status(resp)
+```
+
+
+```{r}
+library(httr2)
+library(rvest)
+library(tidyverse)
+
+ua <- "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+
+urls <- c("https://www.sports-reference.com/cfb/years/2024-standings.html",
+          "https://www.sports-reference.com/cfb/years/2025-standings.html", 
+          "https://www.sports-reference.com/cfb/years/2026-standings.html")
+
+get_tables <- function(url){
+  Sys.sleep(5)
+  
+  req <- request(url) |>
+    req_user_agent(ua)|>
+    req_timeout(30)
+  
+  resp <- req_perform(req)
+  
+  doc <- resp_body_html(resp)
+  
+  tables <- doc |>
+    html_elements("table") |>
+    html_table()
+  
+  return(tables)
+}
+tables <- map(urls, get_tables)
+```
+
+## 3. Data Cleaning and Visualizations
+
+- 
+
+## 4. Modeling
+
+- 
+
+## 5. Conclusion
+
+- 
