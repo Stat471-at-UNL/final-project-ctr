@@ -38,6 +38,7 @@ format: html
 Code for Data to Join
 
 ```{r}
+library(tidyverse)
 cfb_2024 <- read.csv("sportsref_2024_cfb.csv")
 
 cfb_2024 <- cfb_2024|>
