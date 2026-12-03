@@ -259,7 +259,8 @@ skim(cfb_2026)
 
 cfb = cfb_2024 %>%
   rbind(cfb_2025) %>%
-  rbind(cfb_2026)
+  rbind(cfb_2026) %>%
+  mutate(Season = as.factor(Season))
 
 skim(cfb)
 
@@ -279,6 +280,14 @@ library(outliers)
 
 grubbs.test(cfb$`Def Points Per Game`)
 grubbs.test(cfb$`Off Points Per Game`)
+grubbs.test(cfb$`SRS`)
+grubbs.test(cfb$`SOS`)
+
+cfb_outlier = cfb %>%
+  mutate(Highlight = ifelse(`Def Points Per Game` > 47, "Outlier", "Normal"))
+
+ggplot(data = cfb_outlier, aes(x = `Off Points Per Game`, y = `Def Points Per Game`, color = Highlight)) + 
+  geom_point() # displaying the outlier
 ```
 
 - Data Visualization
@@ -293,11 +302,11 @@ ggplot(data = cfb, aes(x = Rk, y = `Overall W`, color = Conf)) + geom_point() # 
 #Big ten rankings over the years
 displacement = min((cfb %>% filter(Conf == "Big Ten"))$Rk) - 1
 ggplot(data = cfb %>% filter(Conf == "Big Ten"), 
-       aes(x = Rk - displacement, y = `Overall W`, color = as.factor(Season))) + 
+       aes(x = Rk - displacement, y = `Overall W`, color = Season)) + 
   geom_point() #will add labels later
 
 ggplot(data = cfb, 
-       aes(x = `AP Pre`, y = `Overall W`, color = as.factor(Season))) + 
+       aes(x = `AP Pre`, y = `Overall W`, color = Season)) + 
   geom_point(position = "jitter") #will add labels later
 
 ```
