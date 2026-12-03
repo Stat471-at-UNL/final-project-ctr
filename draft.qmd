@@ -190,7 +190,7 @@ cfb_2026
 ```{r}
 library(httr2)
 
-ua <- "put your user agent here"
+#ua <- "put your user agent here"
 
 url <- "https://www.sports-reference.com/cfb/years/2024-standings.html"
 
@@ -237,6 +237,17 @@ tables <- map(urls, get_tables)
 ## 3. Data Cleaning and Visualizations
 
 - 
+
+```{r}
+library(skimr)
+
+#simple scan
+skim(cfb_2024)
+skim(cfb_2025)
+skim(cfb_2026)
+
+
+```
 
 ## 4. Modeling
 
