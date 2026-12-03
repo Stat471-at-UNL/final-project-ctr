@@ -248,10 +248,9 @@ tables <- map(urls, get_tables)
     - AP ranks are only given to the top 25 teams, the rest unranked
     - Some teams never play in their conference
     - TBD for Conference Pct differing than the number of missingness for W and L
-
+    
 ```{r}
 library(skimr)
-library(outliers)
 
 #simple scan
 skim(cfb_2024)
@@ -268,9 +267,26 @@ skim(cfb)
 cfb %>%
   count(School, Season) %>%
   filter(n > 1)
+```
+
+- Outlier testing
+  - Using grubbs test on items that are not constrained (like rank, AP rank, etc.)
+    - Offensive Points per Game
+    - Defensive Points per Game
+    
+```{r}
+library(outliers)
 
 grubbs.test(cfb$`Def Points Per Game`)
 grubbs.test(cfb$`Off Points Per Game`)
+```
+
+- Data Visualization
+  - Start with one conference since the ranking is within conferences only and will include lower performing teams. Impossible to get a top down ranking(Big Ten)
+  - AP Ranking next
+    - Indiana being undefeated in 2025 was *not* expected. AP Pre rank was 20
+
+```{r}
 
 ggplot(data = cfb, aes(x = Rk, y = `Overall W`, color = Conf)) + geom_point() # ranks aren't accurate
 
@@ -280,7 +296,9 @@ ggplot(data = cfb %>% filter(Conf == "Big Ten"),
        aes(x = Rk - displacement, y = `Overall W`, color = as.factor(Season))) + 
   geom_point() #will add labels later
 
-
+ggplot(data = cfb, 
+       aes(x = `AP Pre`, y = `Overall W`, color = as.factor(Season))) + 
+  geom_point(position = "jitter") #will add labels later
 
 ```
 
