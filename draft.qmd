@@ -236,10 +236,22 @@ tables <- map(urls, get_tables)
 
 ## 3. Data Cleaning and Visualizations
 
-- 
+- Skim data and look for missingness
+  - Missingness found:
+    - Conference W
+    - Conference L
+    - Conference Pct
+    - AP Pre
+    - AP High
+    - AP Rank
+  - Potential reasons for missingness:
+    - AP ranks are only given to the top 25 teams, the rest unranked
+    - Some teams never play in their conference
+    - TBD for Conference Pct differing than the number of missingness for W and L
 
 ```{r}
 library(skimr)
+library(outliers)
 
 #simple scan
 skim(cfb_2024)
@@ -250,7 +262,15 @@ cfb = cfb_2024 %>%
   rbind(cfb_2025) %>%
   rbind(cfb_2026)
 
-skim(cfb$Rk)
+skim(cfb)
+
+#keys
+cfb %>%
+  count(School, Season) %>%
+  filter(n > 1)
+
+grubbs.test(cfb$`Def Points Per Game`)
+grubbs.test(cfb$`Off Points Per Game`)
 
 ggplot(data = cfb, aes(x = Rk, y = `Overall W`, color = Conf)) + geom_point() # ranks aren't accurate
 
