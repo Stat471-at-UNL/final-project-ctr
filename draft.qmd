@@ -246,6 +246,21 @@ skim(cfb_2024)
 skim(cfb_2025)
 skim(cfb_2026)
 
+cfb = cfb_2024 %>%
+  rbind(cfb_2025) %>%
+  rbind(cfb_2026)
+
+skim(cfb$Rk)
+
+ggplot(data = cfb, aes(x = Rk, y = `Overall W`, color = Conf)) + geom_point() # ranks aren't accurate
+
+#Big ten rankings over the years
+displacement = min((cfb %>% filter(Conf == "Big Ten"))$Rk) - 1
+ggplot(data = cfb %>% filter(Conf == "Big Ten"), 
+       aes(x = Rk - displacement, y = `Overall W`, color = as.factor(Season))) + 
+  geom_point() #will add labels later
+
+
 
 ```
 
