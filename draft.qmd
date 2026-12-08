@@ -13,7 +13,7 @@ format: html
 
 - R Packages: tidyverse, httr2, rvest
 
-## 2. Data Collection/Scraping
+## 2. Data Collection
 
 - College football data from 2024 - 2026 seasons
 
@@ -24,12 +24,16 @@ format: html
   - [2025 Season](https://www.sports-reference.com/cfb/years/2025-standings.html)
 
   - [2026 Season](https://www.sports-reference.com/cfb/years/2026-standings.html)
+  
+  - [2026 Team Offense Stats](https://www.sports-reference.com/cfb/years/2026-team-offense.html)
+  
+  - [2026 Team Defense Stats](https://www.sports-reference.com/cfb/years/2026-team-defense.html)
 
 - Download csv files of the tables from 2024 - 2026.
 
   - Had to get csv files instead of scraping because access got denied using web scraping.
 
-Code for Data to Join
+**Code for Data to Join**
 
 ```{r}
 library(tidyverse)
@@ -145,9 +149,9 @@ cfb_2026 <- cfb_2026|>
     "Off Points Per Game" = Points.Per.Game,
     "Def Points Per Game" = X.7,
     SOS = X.8,
-    "AP Pre" = Polls,
-    "AP High" = X.9,
-    "AP Rank" = X.10,
+    "AP Rank" = Polls,
+    "AP Pre" = X.9,
+    "AP High" = X.10,
     Notes = X.11
   ) |>
   mutate(
@@ -167,9 +171,9 @@ cfb_2026 <- cfb_2026|>
     `Def Points Per Game` = as.numeric(`Def Points Per Game`),
     SRS = as.numeric(SRS),
     SOS = as.numeric(SOS),
+    `AP Rank` = as.numeric(`AP Rank`),
     `AP Pre` = as.numeric(`AP Pre`),
-    `AP High` = as.numeric(`AP High`),
-    `AP Rank` = as.numeric(`AP Rank`)
+    `AP High` = as.numeric(`AP High`)
   )
 
 cfb_2024
@@ -301,53 +305,6 @@ defense <- defense |>
 
 ```
 
-**Code for Data Scraping: This code below is not important now**
-
-```{r}
-library(httr2)
-
-#ua <- "put your user agent here"
-
-url <- "https://www.sports-reference.com/cfb/years/2024-standings.html"
-
-resp <- request(url) |>
-  req_user_agent(ua) |>
-  req_error(is_error = function(resp) FALSE) |>
-  req_perform()
-
-resp_status(resp)
-```
-
-```{r}
-library(httr2)
-library(rvest)
-library(tidyverse)
-
-ua <- "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
-
-urls <- c("https://www.sports-reference.com/cfb/years/2024-standings.html",
-          "https://www.sports-reference.com/cfb/years/2025-standings.html", 
-          "https://www.sports-reference.com/cfb/years/2026-standings.html")
-
-get_tables <- function(url){
-  Sys.sleep(5)
-  
-  req <- request(url) |>
-    req_user_agent(ua)|>
-    req_timeout(30)
-  
-  resp <- req_perform(req)
-  
-  doc <- resp_body_html(resp)
-  
-  tables <- doc |>
-    html_elements("table") |>
-    html_table()
-  
-  return(tables)
-}
-tables <- map(urls, get_tables)
-```
 
 ## 3. Data Cleaning and Visualizations
 
@@ -371,6 +328,8 @@ library(skimr)
 skim(cfb_2024)
 skim(cfb_2025)
 skim(cfb_2026)
+skim(offense)
+skim(defense)
 
 cfb = cfb_2024 %>%
   rbind(cfb_2025) %>%
@@ -391,7 +350,7 @@ cfb %>%
   count(School, Season) %>%
   filter(n > 1)
 
-offense 
+head(offense)
 ```
 
 - Outlier testing
@@ -432,6 +391,12 @@ ggplot(data = cfb_2026_defense_outlier, aes(x = Total.Yds, y = Turnovers.Tot, co
   geom_point() # displaying the outlier
 
 ggplot(data = cfb_2026_defense, aes(x = Rushing.Yds, y = Passing.Yds)) + 
+  geom_point()
+
+passing_outlier <- cfb_2026_offense |>
+  mutate(Highlight = ifelse(Passing.Pct < 50 & `Overall W` > 6, "Outlier", "Normal"))
+
+ggplot(data = passing_outlier, aes(x = Passing.Pct, y = `Overall W`, color = Highlight)) + 
   geom_point()
 ```
 
