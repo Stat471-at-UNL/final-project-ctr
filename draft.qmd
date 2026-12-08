@@ -248,7 +248,7 @@ defense <- defense|>
     Rk = X,
     School = X.1,
     G = X.2,
-    Pts = X.3,
+    Pts.Against = X.3,
     Passing.Cmp = Passing,
     Passing.Att = X.4,
     Passing.Pct = X.5,
@@ -275,7 +275,7 @@ defense <- defense |>
   mutate(
     Rk = as.numeric(Rk),
     G = as.numeric(G),
-    Pts = as.numeric(Pts),
+    Pts.Against = as.numeric(Pts.Against),
     Passing.Cmp = as.numeric(Passing.Cmp),
     Passing.Att = as.numeric(Passing.Att),
     Passing.Pct = as.numeric(Passing.Pct),
@@ -446,7 +446,7 @@ ggplot(data = cfb, aes(x = Rk, y = `Overall W`, color = Conf)) + geom_point() # 
 
 ggplot(data = cfb_2026_offense|> filter(!is.na(`AP Rank`)), aes(x = Passing.Yds, y = `AP Rank`)) + geom_point() + scale_y_reverse()
 ggplot(data = cfb_2026_offense, aes(x = Rushing.Yds, y = `AP Rank`)) + geom_point() + scale_y_reverse()
-ggplot(data = cfb_2026_defense, aes(x = Pts, y = `AP Rank`)) + geom_point() + scale_y_reverse()
+ggplot(data = cfb_2026_defense |> filter(!is.na(`AP Rank`)), aes(x = Pts.Against, y = `AP Rank`)) + geom_point() + scale_y_reverse()
 
 #Big ten rankings over the years
 displacement = min((cfb %>% filter(Conf == "Big Ten"))$Rk) - 1
