@@ -176,9 +176,9 @@ cfb_2026 <- cfb_2026|>
     `AP High` = as.numeric(`AP High`)
   )
 
-head(cfb_2024)
-head(cfb_2025)
-head(cfb_2026)
+cfb_2024
+cfb_2025
+cfb_2026
 
 offense <- read.csv("offense_stats_2026.csv")
 offense <- offense |>
@@ -302,7 +302,6 @@ defense <- defense |>
     Turnovers.Int = as.numeric(Turnovers.Int),
     Turnovers.Tot = as.numeric(Turnovers.Tot)
   )
-head(defense)
 
 ```
 
@@ -351,7 +350,7 @@ cfb %>%
   count(School, Season) %>%
   filter(n > 1)
 
-head(offense)
+offense 
 ```
 
 - Outlier testing
