@@ -427,22 +427,22 @@ ggplot(data = cfb,
 ## 4. Modeling
 
 ```{r}
-joined_data <- left_join(cfb_2026, offense, by = "School")
+joined_data <- joined_data <- cfb_2026 %>%
+  left_join(offense, by = "School", suffix = c("", "_off")) %>%
+  left_join(defense, by = "School", suffix = c("_off", "_def"))
 
-defense
-
-initial_model <- lm(`Overall Pct` ~ Conf + SOS + Passing.Pct + Rushing.Avg + Total.Yds + Turnovers.Tot + Penalties.Yds, data = joined_data)
+initial_model <- lm(`Overall Pct` ~ Conf + SOS + Passing.Pct_off + Rushing.Avg_off + Total.Yds_off + Turnovers.Tot_off + Penalties.Yds_off + Passing.Pct_def + Rushing.Avg_def + Total.Yds_def + Turnovers.Tot_def + Penalties.Yds_def, data = joined_data)
 
 summary(initial_model)
 ```
 
 ```{r}
-new_model <- lm(`Overall Pct` ~ Conf + SOS + Passing.Pct + Rushing.Avg + Total.Yds + Turnovers.Tot, data = joined_data)
+new_model <- lm(`Overall Pct` ~ Rushing.Avg_off + Total.Yds_off + Turnovers.Tot_off + Penalties.Yds_off + Passing.Pct_def + Rushing.Avg_def + Turnovers.Tot_def, data = joined_data)
 
 summary(new_model)
 ```
 
-The model's adjusted (R\^2) of 44.57% suggests that the selected variables explain less than half of the variation in team winning percentage. This highlights the inherent uncertainty and unpredictability of football and sports in general.
+The new model, that keeps only significant variables, explains approximately 68.7% of the variation in team winning percentages, suggesting that offensive and defensive statistics do a pretty good job of predicting team success. However, the remaining variation shows that there are still other factors that influence a team's performance that our model doesn't capture. Sports such as football are inherently very unpredictable, after all.
 
 ## 5. Conclusion
 
