@@ -25,15 +25,9 @@ format: html
 
   - [2026 Season](https://www.sports-reference.com/cfb/years/2026-standings.html)
 
-- Save URLs into one variable.
+- Download csv files of the tables from 2024 - 2026.
 
-- Get user agent to be able to scrape.
-
-- Create a function to get the tables from the URLs into R via scraping.
-
-  - Use Sys.sleep(1) to wait 1 second between requests to not overload the server and follow the robots.txt for the site.
-
-- Save the output from the scrape into different variables per table.
+  - Had to get csv files instead of scraping because access got denied using web scraping.
 
 Code for Data to Join
 
@@ -182,10 +176,132 @@ cfb_2024
 cfb_2025
 cfb_2026
 
+offense <- read.csv("offense_stats_2026.csv")
+offense <- offense |>
+  slice(-1) 
+
+offense <- offense |> rename(
+  Rk = X,
+  School = X.1,
+  G = X.2,
+  Pts = X.3,
+  Passing.Cmp = Passing,
+  Passing.Att = X.4,
+  Passing.Pct = X.5,
+  Passing.Yds = X.6,
+  Passing.TD = X.7,
+  Rushing.Att = Rushing,
+  Rushing.Yds = X.8,
+  Rushing.Avg = X.9,
+  Rushing.TD = X.10,
+  Total.Offense.Plays = Total.Offense,
+  Total.Yds = X.11,
+  Avg.Yds = X.12,
+  First.Downs.Pass = First.Downs, 
+  First.Downs.Rush = X.13, 
+  First.Downs.Pen = X.14, 
+  First.Downs.Tot = X.15, 
+  Penalties.No. = Penalties, 
+  Penalties.Yds = X.16,
+  Turnovers.Fum = Turnovers, 
+  Turnovers.Int = X.17,
+  Turnovers.Tot = X.18
+) 
+offense <- offense |> 
+  mutate(
+    Rk = as.numeric(Rk),
+    G = as.numeric(G),
+    Pts = as.numeric(Pts),
+    Passing.Cmp = as.numeric(Passing.Cmp),
+    Passing.Att = as.numeric(Passing.Att),
+    Passing.Pct = as.numeric(Passing.Pct),
+    Passing.Yds = as.numeric(Passing.Yds),
+    Passing.TD = as.numeric(Passing.TD),
+    Rushing.Att = as.numeric(Rushing.Att),
+    Rushing.Yds = as.numeric(Rushing.Yds),
+    Rushing.Avg = as.numeric(Rushing.Avg),
+    Rushing.TD = as.numeric(Rushing.TD),
+    Total.Offense.Plays = as.numeric(Total.Offense.Plays),
+    Total.Yds = as.numeric(Total.Yds),
+    Avg.Yds = as.numeric(Avg.Yds),
+    First.Downs.Pass = as.numeric(First.Downs.Pass),
+    First.Downs.Rush = as.numeric(First.Downs.Rush),
+    First.Downs.Pen = as.numeric(First.Downs.Pen),
+    First.Downs.Tot = as.numeric(First.Downs.Tot),
+    Penalties.No. = as.numeric(Penalties.No.),
+    Penalties.Yds = as.numeric(Penalties.Yds),
+    Turnovers.Fum = as.numeric(Turnovers.Fum),
+    Turnovers.Int = as.numeric(Turnovers.Int),
+    Turnovers.Tot = as.numeric(Turnovers.Tot)
+  )
+
+head(offense)
+
+
+defense <- read.csv("defense.csv")
+
+defense <- defense |>
+  slice(-1)
+
+defense <- defense|>
+  rename(
+    Rk = X,
+    School = X.1,
+    G = X.2,
+    Pts = X.3,
+    Passing.Cmp = Passing,
+    Passing.Att = X.4,
+    Passing.Pct = X.5,
+    Passing.Yds = X.6,
+    Passing.TD = X.7,
+    Rushing.Att = Rushing,
+    Rushing.Yds = X.8,
+    Rushing.Avg = X.9,
+    Rushing.TD = X.10,
+    Total.Offense.Plays = Total.Offense,
+    Total.Yds = X.11,
+    Avg.Yds = X.12,
+    First.Downs.Pass = First.Downs, 
+    First.Downs.Rush = X.13, 
+    First.Downs.Pen = X.14, 
+    First.Downs.Tot = X.15, 
+    Penalties.No. = Penalties, 
+    Penalties.Yds = X.16,
+    Turnovers.Fum = Turnovers, 
+    Turnovers.Int = X.17,
+    Turnovers.Tot = X.18
+  ) 
+defense <- defense |>
+  mutate(
+    Rk = as.numeric(Rk),
+    G = as.numeric(G),
+    Pts = as.numeric(Pts),
+    Passing.Cmp = as.numeric(Passing.Cmp),
+    Passing.Att = as.numeric(Passing.Att),
+    Passing.Pct = as.numeric(Passing.Pct),
+    Passing.Yds = as.numeric(Passing.Yds),
+    Passing.TD = as.numeric(Passing.TD),
+    Rushing.Att = as.numeric(Rushing.Att),
+    Rushing.Yds = as.numeric(Rushing.Yds),
+    Rushing.Avg = as.numeric(Rushing.Avg),
+    Rushing.TD = as.numeric(Rushing.TD),
+    Total.Offense.Plays = as.numeric(Total.Offense.Plays),
+    Total.Yds = as.numeric(Total.Yds),
+    Avg.Yds = as.numeric(Avg.Yds),
+    First.Downs.Pass = as.numeric(First.Downs.Pass),
+    First.Downs.Rush = as.numeric(First.Downs.Rush),
+    First.Downs.Pen = as.numeric(First.Downs.Pen),
+    First.Downs.Tot = as.numeric(First.Downs.Tot),
+    Penalties.No. = as.numeric(Penalties.No.),
+    Penalties.Yds = as.numeric(Penalties.Yds),
+    Turnovers.Fum = as.numeric(Turnovers.Fum),
+    Turnovers.Int = as.numeric(Turnovers.Int),
+    Turnovers.Tot = as.numeric(Turnovers.Tot)
+  )
+
 ```
 
-
-**Code for Data Scraping:**
+**Code for Data Scraping: This code below is not important now**
 
 ```{r}
 library(httr2)
@@ -201,7 +317,6 @@ resp <- request(url) |>
 
 resp_status(resp)
 ```
-
 
 ```{r}
 library(httr2)
@@ -248,7 +363,7 @@ tables <- map(urls, get_tables)
     - AP ranks are only given to the top 25 teams, the rest unranked
     - Some teams never play in their conference
     - TBD for Conference Pct differing than the number of missingness for W and L
-    
+
 ```{r}
 library(skimr)
 
@@ -262,19 +377,28 @@ cfb = cfb_2024 %>%
   rbind(cfb_2026) %>%
   mutate(Season = as.factor(Season))
 
+cfb_2026_offense <- cfb_2026 |>
+  left_join(offense, by = "School")
+
+cfb_2026_defense <- cfb_2026 |>
+  left_join(defense, by = "School")
+
+
 skim(cfb)
 
 #keys
 cfb %>%
   count(School, Season) %>%
   filter(n > 1)
+
+offense 
 ```
 
 - Outlier testing
   - Using grubbs test on items that are not constrained (like rank, AP rank, etc.)
     - Offensive Points per Game
     - Defensive Points per Game
-    
+
 ```{r}
 library(outliers)
 
@@ -282,12 +406,33 @@ grubbs.test(cfb$`Def Points Per Game`)
 grubbs.test(cfb$`Off Points Per Game`)
 grubbs.test(cfb$`SRS`)
 grubbs.test(cfb$`SOS`)
+grubbs.test(cfb_2026_offense$Passing.Yds)
+grubbs.test(cfb_2026_offense$Rushing.Yds)
+grubbs.test(cfb_2026_defense$Turnovers.Tot)
+grubbs.test(cfb_2026_defense$Total.Yds)
+grubbs.test(cfb_2026_defense$Penalties.Yds)
+
 
 cfb_outlier = cfb %>%
   mutate(Highlight = ifelse(`Def Points Per Game` > 47, "Outlier", "Normal"))
 
+cfb_2026_offense_outlier <- cfb_2026_offense |>
+  mutate(Highlight = ifelse(Passing.Yds < 120, "Outlier", "Normal"))
+
+cfb_2026_defense_outlier <- cfb_2026_defense |>
+  mutate(Highlight = ifelse(Total.Yds > 460, "Outlier", "Normal"))
+
 ggplot(data = cfb_outlier, aes(x = `Off Points Per Game`, y = `Def Points Per Game`, color = Highlight)) + 
   geom_point() # displaying the outlier
+
+ggplot(data = cfb_2026_offense_outlier, aes(x = Rushing.Yds, y = Passing.Yds, color = Highlight)) + 
+  geom_point() # displaying the outlier
+
+ggplot(data = cfb_2026_defense_outlier, aes(x = Total.Yds, y = Turnovers.Tot, color = Highlight)) + 
+  geom_point() # displaying the outlier
+
+ggplot(data = cfb_2026_defense, aes(x = Rushing.Yds, y = Passing.Yds)) + 
+  geom_point()
 ```
 
 - Data Visualization
@@ -298,6 +443,10 @@ ggplot(data = cfb_outlier, aes(x = `Off Points Per Game`, y = `Def Points Per Ga
 ```{r}
 
 ggplot(data = cfb, aes(x = Rk, y = `Overall W`, color = Conf)) + geom_point() # ranks aren't accurate
+
+ggplot(data = cfb_2026_offense|> filter(!is.na(`AP Rank`)), aes(x = Passing.Yds, y = `AP Rank`)) + geom_point() + scale_y_reverse()
+ggplot(data = cfb_2026_offense, aes(x = Rushing.Yds, y = `AP Rank`)) + geom_point() + scale_y_reverse()
+ggplot(data = cfb_2026_defense, aes(x = Pts, y = `AP Rank`)) + geom_point() + scale_y_reverse()
 
 #Big ten rankings over the years
 displacement = min((cfb %>% filter(Conf == "Big Ten"))$Rk) - 1
