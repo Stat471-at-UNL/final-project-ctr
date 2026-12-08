@@ -24,9 +24,9 @@ format: html
   - [2025 Season](https://www.sports-reference.com/cfb/years/2025-standings.html)
 
   - [2026 Season](https://www.sports-reference.com/cfb/years/2026-standings.html)
-  
+
   - [2026 Team Offense Stats](https://www.sports-reference.com/cfb/years/2026-team-offense.html)
-  
+
   - [2026 Team Defense Stats](https://www.sports-reference.com/cfb/years/2026-team-defense.html)
 
 - Download csv files of the tables from 2024 - 2026.
@@ -305,7 +305,6 @@ defense <- defense |>
 
 ```
 
-
 ## 3. Data Cleaning and Visualizations
 
 - Skim data and look for missingness
@@ -436,13 +435,14 @@ initial_model <- lm(`Overall Pct` ~ Conf + SOS + Passing.Pct + Rushing.Avg + Tot
 
 summary(initial_model)
 ```
+
 ```{r}
 new_model <- lm(`Overall Pct` ~ Conf + SOS + Passing.Pct + Rushing.Avg + Total.Yds + Turnovers.Tot, data = joined_data)
 
 summary(new_model)
 ```
 
-The model's adjusted \(R^2\) of 44.57% suggests that the selected variables explain less than half of the variation in team winning percentage. This highlights the inherent uncertainty and unpredictability of football and sports in general.
+The model's adjusted (R\^2) of 44.57% suggests that the selected variables explain less than half of the variation in team winning percentage. This highlights the inherent uncertainty and unpredictability of football and sports in general.
 
 ## 5. Conclusion
 
