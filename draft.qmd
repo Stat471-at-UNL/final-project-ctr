@@ -427,7 +427,22 @@ ggplot(data = cfb,
 
 ## 4. Modeling
 
-- 
+```{r}
+joined_data <- left_join(cfb_2026, offense, by = "School")
+
+defense
+
+initial_model <- lm(`Overall Pct` ~ Conf + SOS + Passing.Pct + Rushing.Avg + Total.Yds + Turnovers.Tot + Penalties.Yds, data = joined_data)
+
+summary(initial_model)
+```
+```{r}
+new_model <- lm(`Overall Pct` ~ Conf + SOS + Passing.Pct + Rushing.Avg + Total.Yds + Turnovers.Tot, data = joined_data)
+
+summary(new_model)
+```
+
+The model's adjusted \(R^2\) of 44.57% suggests that the selected variables explain less than half of the variation in team winning percentage. This highlights the inherent uncertainty and unpredictability of football and sports in general.
 
 ## 5. Conclusion
 
