@@ -1,17 +1,18 @@
 ---
-title: "draft"
-format: html
+title: "College Football Data Analysis"
+format:
+  html:
+    code-fold: true
+    code-summary: "Code"
 ---
-
-# Outline
 
 ## 1. Intro and Motivation
 
-- Topic: Which game statistics and team statistics are most influential in predicting a win or loss in college football.
+- **Topic:** Which game statistics and team statistics are most influential in predicting a win or loss in college football.
 
-- Motivation: From our time all being college football fans, our motivation for this topic is to see which statistics impacts and predicts a college football teams chances of getting a win or a loss. Oftentimes, people quote game statistics.
+- **Motivation:** From our time all being college football fans, our motivation for this topic is to see which statistics impacts and predicts a college football teams chances of getting a win or a loss. Oftentimes, people quote game statistics.
 
-- R Packages: tidyverse, httr2, rvest
+- **R Packages:** tidyverse, httr2, rvest
 
 ## 2. Data Collection
 
@@ -35,7 +36,7 @@ format: html
 
 **Code for Data to Join**
 
-```{r}
+```{r, message = FALSE}
 library(tidyverse)
 cfb_2024 <- read.csv("sportsref_2024_cfb.csv")
 
@@ -176,9 +177,7 @@ cfb_2026 <- cfb_2026|>
     `AP High` = as.numeric(`AP High`)
   )
 
-cfb_2024
-cfb_2025
-cfb_2026
+head(cfb_2024)
 
 offense <- read.csv("offense_stats_2026.csv")
 offense <- offense |>
@@ -307,7 +306,7 @@ defense <- defense |>
 
 ## 3. Data Cleaning and Visualizations
 
-- Skim data and look for missingness
+### **Skim data and look for missingness**
   - Missingness found:
     - Conference W
     - Conference L
@@ -343,21 +342,23 @@ cfb_2026_defense <- cfb_2026 |>
 
 
 skim(cfb)
+```
 
+### **Find The Key of the CFB data**
+```{r}
 #keys
 cfb %>%
   count(School, Season) %>%
   filter(n > 1)
-
-offense 
 ```
+So the key is School and Season
 
-- Outlier testing
+### **Outlier testing**
   - Using grubbs test on items that are not constrained (like rank, AP rank, etc.)
     - Offensive Points per Game
     - Defensive Points per Game
 
-```{r}
+```{r, warning = FALSE, message = FALSE}
 library(outliers)
 library(ggrepel)
 
@@ -381,17 +382,53 @@ cfb_2026_offense_outlier <- cfb_2026_offense |>
 cfb_2026_defense_outlier <- cfb_2026_defense |>
   mutate(Highlight = ifelse(Total.Yds > 460, "Outlier", "Normal"))
 
-ggplot(data = cfb_outlier, aes(x = `Off Points Per Game`, y = `Def Points Per Game`, color = Highlight)) + geom_point() + geom_text_repel(aes(label = ifelse(Highlight == "Outlier", School, "")), show.legend = FALSE)
+ggplot(data = cfb_outlier, aes(x = `Off Points Per Game`, y = `Def Points Per Game`, color = Highlight)) +
+  geom_point() +
+  geom_text_repel(aes(label = ifelse(Highlight == "Outlier", School, "")), show.legend = FALSE) +
+  labs(title = "Colorado State's High-Powered Offense Comes With Defensive Struggles",
+       x = "Offensive Points Per Game",
+       y = "Defensive Points Per Game") +
+  scale_color_manual(values = c("Outlier" = "red", "Normal" = "grey")) +
+  theme_bw() +
+  theme(plot.title = element_text(face = "bold"))
 # displaying the outlier
+```
 
-ggplot(data = cfb_2026_offense_outlier, aes(x = Rushing.Yds, y = Passing.Yds, color = Highlight)) + geom_point() + geom_text_repel(aes(label = ifelse(Highlight == "Outlier", School, "")), show.legend = FALSE)
+<div style="text-align: center;">
+
+**Colorado State's Games This Season**
+
+![](colorado_state_schedule.png)
+
+</div>
+
+```{r, message = FALSE, warning = FALSE}
+ggplot(data = cfb_2026_offense_outlier, aes(x = Rushing.Yds, y = Passing.Yds, color = Highlight)) + geom_point() + geom_text_repel(aes(label = ifelse(Highlight == "Outlier", School, "")), show.legend = FALSE) +
+  labs(title = "Military Schools and... Rice? A Shared Love for the Run Game",
+       x = "Rushing Yards Per Game",
+       y = "Passing Yards Per Game") + 
+  scale_color_manual(values = c("Outlier" = "red", "Normal" = "grey"), na.translate = FALSE) +
+  theme_bw() + 
+  theme(plot.title = element_text(face = "bold"))
+  
 # displaying the outlier
 
 passing_outlier <- cfb_2026_offense |>
   mutate(Highlight = ifelse(Passing.Yds < 100 & `Overall W` > 5, "Outlier", "Normal"))
 
 ggplot(data = passing_outlier, aes(x = Passing.Yds, y = `Overall W`, color = Highlight)) + 
-  geom_point() + geom_text_repel(aes(label = ifelse(Highlight == "Outlier", School, "")), show.legend = FALSE)
+  geom_point() + 
+  geom_smooth(aes(group = 1), method = "lm", se = FALSE, color = "blue") +
+  geom_text_repel(aes(label = ifelse(Highlight == "Outlier", School, "")), show.legend = FALSE) +
+  annotate("text", x = Inf, y = Inf,
+           label = paste0("r = ", round(cor(passing_outlier$Passing.Yds, passing_outlier$`Overall W`, use = "complete.obs"), 3)),
+           hjust = 1.1, vjust = 2.25, size = 5) +
+  labs(title = "Does a Strong Passing Game Translate to More Wins?",
+       x = "Passing Yards Per Game",
+       y = "Total Wins") +
+  scale_color_manual(values = c("Outlier" = "red", "Normal" = "grey"), na.translate = FALSE) +
+  theme_bw() +
+  theme(plot.title = element_text(face = "bold"))
 
 ```
 
@@ -400,37 +437,59 @@ ggplot(data = passing_outlier, aes(x = Passing.Yds, y = `Overall W`, color = Hig
   - AP Ranking next
     - Indiana being undefeated in 2025 was *not* expected. AP Pre rank was 20
 
-```{r}
+```{r, warning = FALSE, message = FALSE}
 
 # ggplot(data = cfb, aes(x = Rk, y = `Overall W`, color = Conf)) + geom_point() # ranks aren't accurate
 
-ggplot(data = cfb_2026_offense|> filter(!is.na(`AP Rank`)), aes(x = Passing.Yds, y = `AP Rank`)) + geom_point() +
+ggplot(data = cfb_2026_offense |> filter(!is.na(`AP Rank`)), 
+       aes(x = Passing.Yds, y = `AP Rank`)) + 
   geom_point(size = 2, alpha = 0.8) +
   scale_y_reverse(breaks = 1:25) +
   geom_text_repel(aes(label = School), size = 3) +
-  labs(y = "AP Rank", x = "Passing Yards")
+  labs(title = "Does Passing Production Translate to a Higher AP Ranking?",
+       x = "Passing Yards Per Game",
+       y = "AP Poll Ranking") +
+  theme_bw() +
+  theme(plot.title = element_text(face = "bold"))
 
-ggplot(data = cfb_2026_offense, aes(x = Rushing.Yds, y = `AP Rank`)) + geom_point() + scale_x_continuous(limits = c(100, 225), breaks = seq(100, 225, 25)) + 
+ggplot(data = cfb_2026_offense |> filter(!is.na(`AP Rank`)), 
+       aes(x = Rushing.Yds, y = `AP Rank`)) + 
   geom_point(size = 2, alpha = 0.8) +
   scale_y_reverse(breaks = 1:25) +
   geom_text_repel(aes(label = School), size = 3) +
-  labs(y = "AP Rank", x = "Rushing Yards")
+  labs(title = "Does Rushing Production Translate to a Higher AP Ranking?",
+       x = "Rushing Yards Per Game",
+       y = "AP Poll Ranking") +
+  theme_bw() +
+  theme(plot.title = element_text(face = "bold"))
 
-ggplot(data = cfb_2026_defense |> filter(!is.na(`AP Rank`)), aes(x = Pts.Against, y = `AP Rank`)) + geom_point() + 
+ggplot(data = cfb_2026_defense |> filter(!is.na(`AP Rank`)), 
+       aes(x = Pts.Against, y = `AP Rank`)) + 
   geom_point(size = 2, alpha = 0.8) +
   scale_y_reverse(breaks = 1:25) +
   geom_text_repel(aes(label = School), size = 3) +
-  labs(y = "AP Rank", x = "Points Against")
+  labs(title = "Does a Stronger Defense Translate to a Higher AP Ranking?",
+       x = "Points Allowed Per Game",
+       y = "AP Poll Ranking") +
+  theme_bw() +
+  theme(plot.title = element_text(face = "bold"))
 
-#Big ten rankings over the years
-displacement = min((cfb %>% filter(Conf == "Big Ten"))$Rk) - 1
-ggplot(data = cfb %>% filter(Conf == "Big Ten"), 
-       aes(x = Rk - displacement, y = `Overall W`, color = Season)) + 
-  geom_point() #will add labels later
 
-ggplot(data = cfb, 
-       aes(x = `AP Pre`, y = `Overall W`, color = Season)) + 
-  geom_point(position = "jitter") #will add labels later
+ggplot(data = cfb |> filter(!(School == "Indiana" & Season == 2025)), 
+       aes(x = `AP Pre`, y = `Overall W`)) + 
+  geom_point(color = "grey", size = 2, alpha = 0.7,
+             position = "jitter") +
+  geom_point(data = cfb |> filter(School == "Indiana", Season == 2025),
+             color = "red", size = 3) +
+  geom_text_repel(data = cfb |> filter(School == "Indiana", Season == 2025),
+                  aes(label = "Indiana 2025"),
+                  color = "red", size = 4) +
+  scale_x_reverse() +
+  labs(title = "Does a Better Preseason Ranking Lead to More Wins?",
+       x = "Preseason AP Ranking",
+       y = "Total Wins") +
+  theme_bw() +
+  theme(plot.title = element_text(face = "bold"))
 
 ```
 
@@ -445,6 +504,8 @@ initial_model <- lm(`Overall Pct` ~ Conf + SOS + Passing.Pct_off + Rushing.Avg_o
 
 summary(initial_model)
 ```
+
+### **Model Selection (Keeping Only Significant Variables at α = 0.05)**
 
 ```{r}
 new_model <- lm(`Overall Pct` ~ Rushing.Avg_off + Total.Yds_off + Turnovers.Tot_off + Penalties.Yds_off + Passing.Pct_def + Rushing.Avg_def + Turnovers.Tot_def, data = joined_data)
