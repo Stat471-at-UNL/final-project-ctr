@@ -471,7 +471,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="colorado_state_schedule.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:40.0%"></p>
 </figure>
 </div>
-<p>Investigating the Grubbs test for rushing yards per game being statistically significant a scatter plot was made with rushing yards per game on the x-axis and passing yards per game in the y-axis. Below is that plot.</p>
+<p>Further investigating the Grubbs test outliers, we created a scatter plot comparing rushing yards per game and passing yards per game. Below is that plot.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -647,60 +647,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(initial_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = `Overall Pct` ~ Conf + SOS + Passing.Pct_off + Rushing.Avg_off + 
-    Total.Yds_off + Turnovers.Tot_off + Penalties.Yds_off + Passing.Pct_def + 
-    Rushing.Avg_def + Total.Yds_def + Turnovers.Tot_def + Penalties.Yds_def, 
-    data = joined_data)
-
-Residuals:
-      Min        1Q    Median        3Q       Max 
--0.253514 -0.071493 -0.003172  0.060672  0.269608 
-
-Coefficients:
-                      Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)          0.8192668  0.2988431   2.741 0.007122 ** 
-ConfAmerican        -0.0279750  0.0639633  -0.437 0.662693    
-ConfBig 12          -0.0120145  0.0470717  -0.255 0.799008    
-ConfBig Ten          0.0095792  0.0464035   0.206 0.836828    
-ConfCUSA            -0.0670753  0.0749238  -0.895 0.372575    
-ConfInd             -0.0517637  0.0916318  -0.565 0.573265    
-ConfMAC             -0.0328209  0.0801002  -0.410 0.682773    
-ConfMWC             -0.0628178  0.0767000  -0.819 0.414522    
-ConfPac-12          -0.0421513  0.0568673  -0.741 0.460110    
-ConfSEC              0.0609438  0.0565364   1.078 0.283369    
-ConfSun Belt (East) -0.0627203  0.0803009  -0.781 0.436411    
-ConfSun Belt (West) -0.0489865  0.0832974  -0.588 0.557655    
-SOS                 -0.0072639  0.0071378  -1.018 0.311026    
-Passing.Pct_off      0.0041657  0.0026747   1.557 0.122186    
-Rushing.Avg_off      0.0422261  0.0210477   2.006 0.047243 *  
-Total.Yds_off        0.0011325  0.0003283   3.450 0.000792 ***
-Turnovers.Tot_off   -0.1171318  0.0349773  -3.349 0.001106 ** 
-Penalties.Yds_off   -0.0022617  0.0011218  -2.016 0.046175 *  
-Passing.Pct_def     -0.0089715  0.0038689  -2.319 0.022215 *  
-Rushing.Avg_def     -0.0819809  0.0257798  -3.180 0.001905 ** 
-Total.Yds_def       -0.0004763  0.0004711  -1.011 0.314178    
-Turnovers.Tot_def    0.0874891  0.0351795   2.487 0.014359 *  
-Penalties.Yds_def    0.0012744  0.0014306   0.891 0.374938    
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 0.1165 on 112 degrees of freedom
-  (3 observations deleted due to missingness)
-Multiple R-squared:  0.7305,    Adjusted R-squared:  0.6775 
-F-statistic:  13.8 on 22 and 112 DF,  p-value: &lt; 2.2e-16</code></pre>
-</div>
 </div>
 <p>However, not every variable may have a significant impact on the wins. Those which are not will be removed (= 0.05), leaving average yards per rushing attempt for both offense and defense, total offensive yards, offensive turnovers, defensive takeaways, offensive penalties, and defensive completion percentage allowed.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># model with only statistically significant variables</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>new_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="st">`</span><span class="at">Overall Pct</span><span class="st">`</span> <span class="sc">~</span> Rushing.Avg_off <span class="sc">+</span> Total.Yds_off <span class="sc">+</span> Turnovers.Tot_off <span class="sc">+</span> Penalties.Yds_off <span class="sc">+</span> Passing.Pct_def <span class="sc">+</span> Rushing.Avg_def <span class="sc">+</span> Turnovers.Tot_def, <span class="at">data =</span> joined_data)</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(new_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># model with only statistically significant variables</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>new_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="st">`</span><span class="at">Overall Pct</span><span class="st">`</span> <span class="sc">~</span> Rushing.Avg_off <span class="sc">+</span> Total.Yds_off <span class="sc">+</span> Turnovers.Tot_off <span class="sc">+</span> Penalties.Yds_off <span class="sc">+</span> Passing.Pct_def <span class="sc">+</span> Rushing.Avg_def <span class="sc">+</span> Turnovers.Tot_def, <span class="at">data =</span> joined_data)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(new_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>

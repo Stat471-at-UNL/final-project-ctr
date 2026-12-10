@@ -367,7 +367,7 @@ For perspective, the following is the final scoring of their 2026 season.
 
 ![](colorado_state_schedule.png){fig-align="center" width=40%}
 
-Investigating the Grubbs test for rushing yards per game being statistically significant a scatter plot was made with rushing yards per game on the x-axis and passing yards per game in the y-axis. Below is that plot.
+Further investigating the Grubbs test outliers, we created a scatter plot comparing rushing yards per game and passing yards per game. Below is that plot.
 
 ```{r}
 #| warning: false
@@ -494,6 +494,7 @@ We decided to create a model using the 2026 data to identify which variables wer
 
 
 ```{r}
+#| output: false
 # joining offensive and defensive 2026 data
 joined_data <- cfb_2026 %>%
   left_join(offense, by = "School", suffix = c("", "_off")) %>%
