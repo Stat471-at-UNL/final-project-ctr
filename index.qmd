@@ -10,11 +10,15 @@ format:
 
 # 1. Intro and Motivation
 
-# 2. Data Collection
+# 2. Methods
 
-# 3. Data Cleaning
+## 2.1 Data Collection
 
-# 4. Exploratory Data Analysis
+For the college football data our group will be using season standings data from 2024 through 2026 from [sports-reference.com](sports-reference.com). We will also be using team offensive and defensive statistics for the 2026 (current) season. The version of this data was last collected/updated on 12/7/2026. The season standings data contains school wins, losses, and win% for both conference and overall total games. This data also shows offensive points per game (ppg), defensive ppg, strength of schedule (SOS), and AP Poll ranks for Preseason, Highest rank, and current rank. The offensive and defensive statistics for the 2026 season show points, passing statistics for and against (yards, attempts, completion, completion%, TD), rushing statistics for and against (yards, attempts, avg, TD), total plays, total yards, first down statistics, penalty statistics, and turnover statistics. The data was collected by downloading csv files from the website and reading them into R. Data manipulation was used to make the data usable for modeling and visualizations using the tidyverse package. The outliers package was used to perform the Grubbs Test on specific statistics of this data to see which of these metrics are statistically significant to find outliers in the data sets.
+
+## 2.2 Data Cleaning
+
+## 2.3 Exploratory Data Analysis
 
 ```{r}
 cfb_outlier = cfb %>%
@@ -31,6 +35,6 @@ ggplot(data = cfb_outlier, aes(x = `Off Points Per Game`, y = `Def Points Per Ga
   theme(plot.title = element_text(face = "bold"))
 ```
 
-# 5. Modeling
+# 3. Results
 
-# 6. Conclusion
+# 4. Conclusion
