@@ -293,6 +293,7 @@ The `skimr` package was used to skim all the data sets that we want to analyze t
 
 ```{r}
 #| warning: false
+#| output: false
 library(skimr)
 
 #simple scan
