@@ -2339,6 +2339,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </div>
+</div>
+<div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>cfb <span class="ot">=</span> cfb_2024 <span class="sc">%&gt;%</span></span>
@@ -2851,7 +2853,7 @@ alternative hypothesis: highest value 86.1 is an outlier</code></pre>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Highlight =</span> <span class="fu">ifelse</span>(<span class="st">`</span><span class="at">Def Points Per Game</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">47</span>, <span class="st">"Outlier"</span>, <span class="st">"Normal"</span>))</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>cfb_2026_offense_outlier <span class="ot">&lt;-</span> cfb_2026_offense <span class="sc">|&gt;</span></span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Highlight =</span> <span class="fu">ifelse</span>(Passing.Yds <span class="sc">&lt;</span> <span class="dv">120</span>, <span class="st">"Outlier"</span>, <span class="st">"Normal"</span>))</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Highlight =</span> <span class="fu">ifelse</span>(Rushing.Yds <span class="sc">&gt;</span> <span class="dv">260</span>, <span class="st">"Outlier"</span>, <span class="st">"Normal"</span>))</span>
 <span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>cfb_2026_defense_outlier <span class="ot">&lt;-</span> cfb_2026_defense <span class="sc">|&gt;</span></span>
 <span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Highlight =</span> <span class="fu">ifelse</span>(Total.Yds <span class="sc">&gt;</span> <span class="dv">460</span>, <span class="st">"Outlier"</span>, <span class="st">"Normal"</span>))</span>
@@ -2869,7 +2871,7 @@ alternative hypothesis: highest value 86.1 is an outlier</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="draft_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="draft_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2896,7 +2898,7 @@ alternative hypothesis: highest value 86.1 is an outlier</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="draft_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="draft_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2924,7 +2926,7 @@ alternative hypothesis: highest value 86.1 is an outlier</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="draft_files/figure-html/unnamed-chunk-5-2.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="draft_files/figure-html/unnamed-chunk-6-2.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2958,7 +2960,7 @@ alternative hypothesis: highest value 86.1 is an outlier</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="draft_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="draft_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2978,7 +2980,7 @@ alternative hypothesis: highest value 86.1 is an outlier</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="draft_files/figure-html/unnamed-chunk-6-2.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="draft_files/figure-html/unnamed-chunk-7-2.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2998,7 +3000,7 @@ alternative hypothesis: highest value 86.1 is an outlier</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="draft_files/figure-html/unnamed-chunk-6-3.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="draft_files/figure-html/unnamed-chunk-7-3.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -3023,7 +3025,7 @@ alternative hypothesis: highest value 86.1 is an outlier</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="draft_files/figure-html/unnamed-chunk-6-4.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="draft_files/figure-html/unnamed-chunk-7-4.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -3035,7 +3037,7 @@ alternative hypothesis: highest value 86.1 is an outlier</code></pre>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>joined_data <span class="ot">&lt;-</span> joined_data <span class="ot">&lt;-</span> cfb_2026 <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>joined_data <span class="ot">&lt;-</span> cfb_2026 <span class="sc">%&gt;%</span></span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(offense, <span class="at">by =</span> <span class="st">"School"</span>, <span class="at">suffix =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"_off"</span>)) <span class="sc">%&gt;%</span></span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(defense, <span class="at">by =</span> <span class="st">"School"</span>, <span class="at">suffix =</span> <span class="fu">c</span>(<span class="st">"_off"</span>, <span class="st">"_def"</span>))</span>
 <span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a></span>
