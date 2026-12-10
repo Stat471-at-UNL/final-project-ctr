@@ -377,7 +377,7 @@ cfb_outlier = cfb %>%
   mutate(Highlight = ifelse(`Def Points Per Game` > 47, "Outlier", "Normal"))
 
 cfb_2026_offense_outlier <- cfb_2026_offense |>
-  mutate(Highlight = ifelse(Passing.Yds < 120, "Outlier", "Normal"))
+  mutate(Highlight = ifelse(Rushing.Yds < 335, "Outlier", "Normal"))
 
 cfb_2026_defense_outlier <- cfb_2026_defense |>
   mutate(Highlight = ifelse(Total.Yds > 460, "Outlier", "Normal"))
