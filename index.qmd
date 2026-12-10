@@ -10,7 +10,7 @@ format:
 
 # 1. Intro and Motivation
 
-Sports are a very fast paced and quick changing activity with many different factors that go into game performance. College football may just be at the height of this. There are many different factors that can influence the outcome of a game. Points per game, passing yards, points against per game, strength of schedule (SOS) and more can all influence how a team performs and how many games they will win.
+Sports are a very fast-paced and quick changing activity with many different factors that go into game performance. College football may just be at the height of this. There are many different factors that can influence the outcome of a game. Points per game, passing yards, points against per game, strength of schedule (SOS) and more can all influence how a team performs and how many games they will win.
 
 As college football fans, our group wants to look at this data and see how these different types of team statistics can tell us how a team will perform and if that performance leads to a win. From analyzing this data we want to find patterns and what the best teams excel at which leads to them getting more wins. 
 
@@ -321,7 +321,7 @@ cfb_2026_defense <- cfb_2026 |>
 
 ## 2.3 Exploratory Data Analysis
 
-After the data was in a workable format, we investigated potential anomalies using the Grubbs test at significance level \alpha = 0.05. The following variables had a significant outlier:
+After the data was in a workable format, we investigated potential anomalies using the Grubbs test at significance level $\alpha = 0.05$. The following variables had a significant outlier:
 
 Defensive Points per Game (p-value = 0.029)
 Rushing Yards per Game (p-value = 0.002)
@@ -384,7 +384,7 @@ ggplot(data = cfb_2026_offense_outlier, aes(x = Rushing.Yds, y = Passing.Yds, co
   theme(plot.title = element_text(face = "bold"))
 ```
 
-This plot shows four teams that stand out as clear outliers compared to the rest of the pack. Army, Navy, Air Force and Rice are all college football teams that seem to only run the ball on offense. Three out of the four teams average under 100 passing yards per game while all four average over 250 rushing yards per game with the military teams all averaging 300+. Every other team under 150 passing yards per game averaged less than 200 rushing yards per game. This makes sense for the military teams but Rice is a surprise. But does having that few passing yards and that many rushing yards lead to wins or does it make being a one dimensional team harder to get wins.
+This plot shows four teams that stand out as clear outliers compared to the rest of the pack. Army, Navy, Air Force and Rice are all college football teams that seem to only run the ball on offense. Three out of the four teams average under 100 passing yards per game while all four average over 250 rushing yards per game with the military teams all averaging 300+. Every other team under 150 passing yards per game averaged less than 200 rushing yards per game. This makes sense for the military teams but Rice is a surprise. But does having that few passing yards and that many rushing yards lead to wins or does it make being a one dimensional team harder to get wins?
 
 ```{r}
 #| warning: false
@@ -426,7 +426,7 @@ ggplot(data = cfb_2026_offense |> filter(!is.na(`AP Rank`)),
   theme(plot.title = element_text(face = "bold"))
 ```
 
-Above is a plot with passing yards per game on the x-axis and AP Poll Rank on the y-axis. Looking at this plot there doesn't seem to be any strong relationship between pass yards per game and AP Poll Rank outside of 3 teams. Tennessee, Iowa, and New Mexico being in the AP Poll top 25 while having less than 200 passing yards per game (Tennessee and New Mexico under 150) is very surprising. Rushing yards per game may tell a different story and show way these teams are in the AP top 25.
+Above is a plot with passing yards per game on the x-axis and AP Poll Rank on the y-axis. Looking at this plot there doesn't seem to be any strong relationship between pass yards per game and AP Poll Rank outside of 3 teams. Tennessee, Iowa, and New Mexico being in the AP Poll top 25 while having less than 200 passing yards per game (Tennessee and New Mexico under 150) is very surprising. Rushing yards per game may tell a different story and show why these teams are in the AP top 25.
 
 ```{r}
 #| warning: false
@@ -445,7 +445,7 @@ ggplot(data = cfb_2026_offense |> filter(!is.na(`AP Rank`)),
 
 There seems to be a positive relationship between AP Poll Rank and rushing yards per game. Generally the teams with more rushing yards per game are higher on the poll, with a few exceptions. Nine out of the ten teams in the top ten of the AP Poll average around 175 yards per game or more (outside of Texas). 
 
-Defense is also a big part of how a team succeeds. Lets see how defensive points allowed per game has an affect on the AP Poll Rankings. 
+Defense is also a big part of how a team succeeds. Let's see how defensive points allowed per game has an effect on the AP Poll Rankings. 
 
 ```{r}
 #| warning: false
@@ -462,7 +462,7 @@ ggplot(data = cfb_2026_defense |> filter(!is.na(`AP Rank`)),
   theme(plot.title = element_text(face = "bold"))
 ```
 
-There seems to show a clear relationship between the strong teams and a good defense. The teams higher on the AP Poll tend to have a very low amount of points given up per game. Teams with higher points allowed tend to be lower on the AP Poll. Seven of the top ten teams have less than 18 points allowed per game. 
+There seems to be a clear relationship between the strong teams and a good defense. The teams higher on the AP Poll tend to have a very low amount of points given up per game. Teams with higher points allowed tend to be lower on the AP Poll. Seven of the top ten teams have less than 18 points allowed per game. 
 
 Now does having a higher AP Poll rank preseason lead to more wins? Below is a plot that shows that relationship. 
 
@@ -517,15 +517,15 @@ summary(new_model)
 
 # 3. Results
 
-The results of our analysis brings out some pretty interesting results that show the relationship of how a college football team performs and team statistics for every team. Exploratory data analysis methods such as Grubbs tests, linear regression models and data visualizations, were used to find and identify outliers, look for statistically significant football stats, and see how the data is shaped to see if there are any obvious trends. 
+The results of our analysis bring out some pretty interesting results that show the relationship of how a college football team performs and team statistics for every team. Exploratory data analysis methods such as Grubbs tests, linear regression models and data visualizations, were used to find and identify outliers, look for statistically significant football stats, and see how the data is shaped to see if there are any obvious trends. 
 
-Findings from Grubbs tests helped us identify outliers for these statistics from different college football teams. For example, Colorado State is a massive outlier when it comes to defensive points per game. Despite the existence of outliers, they were are all plausible scenarios and none were removed in the creation of the model.
+Findings from Grubbs tests helped us identify outliers for these statistics from different college football teams. For example, Colorado State is a massive outlier when it comes to defensive points per game. Despite the existence of outliers, they were all plausible scenarios and none were removed in the creation of the model.
 
 After removing the insignificant variables and refitting the model, the adjusted R² increased from  67.75% to 68.73%. This means that our final model explains 68.73% of the variation in wins among college football teams. This is a fairly strong result, especially considering the inherent uncertainty and unpredictability of football and sports in general.
 
 # 4. Conclusion
 
-The goal of this analysis was to find statistics in college football that are most impactful in predicting a team's success in terms of wins and losses. Many relationships between offensive and defensive statistics were found to have large impacts on total wins (outside of some outliers). Passing yards had a positive relationship with total wins. Although for teams like Army and Air Force who both average under 100 passing yards a game can still find ways to win games. Looking at AP Poll ranks, passing productions does not seem to have a very strong relationship with ranking higher. On the flip side a stronger rushing attack does tend to have a slight impact on how high a team ranks, with almost all of the top 10 having over 174 rush yards per game. On the other side of the ball, having a strong defense does seem to lead to having a higher ranking with 7 of the top ten teams allowing under 18 points per game. Last visualization shows that having a higher Preseason AP Poll Rank doesn't lead to more wins with the biggest outlier being 20th ranked Indiana going 16-0 and winning the national championship in 2025.
+The goal of this analysis was to find statistics in college football that are most impactful in predicting a team's success in terms of wins and losses. Many relationships between offensive and defensive statistics were found to have large impacts on total wins (outside of some outliers). Passing yards had a positive relationship with total wins. Although for teams like Army and Air Force who both average under 100 passing yards a game can still find ways to win games. Looking at AP Poll ranks, passing productions does not seem to have a very strong relationship with ranking higher. On the flip side a stronger rushing attack does tend to have a slight impact on how high a team ranks, with almost all of the top 10 having over 174 rush yards per game. On the other side of the ball, having a strong defense does seem to lead to having a higher ranking with 7 of the top ten teams allowing under 18 points per game. The last visualization shows that having a higher Preseason AP Poll Rank doesn't lead to more wins with the biggest outlier being 20th ranked Indiana going 16-0 and winning the national championship in 2025.
 
 In addition to these findings, our multiple linear regression model helped identify which offensive and defensive statistics were the strongest predictors of team win percentage. The final model explained 68.73% of the variation in win percentage, suggesting that the statistics we analyzed do a relatively good job of explaining differences in team success. However, the remaining unexplained variation highlights how difficult it is to predict success in college football using statistics alone. Factors such as injuries, coaching, and other unpredictable aspects of the game can also influence a team’s performance. 
 
