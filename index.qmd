@@ -321,7 +321,7 @@ cfb_2026_defense <- cfb_2026 |>
 
 ## 2.3 Exploratory Data Analysis
 
-After the data was in a workable format, we investigated potential anomalies using the Grubbs test at significance level /alpha = 0.05. The following variables had a significant outlier:
+After the data was in a workable format, we investigated potential anomalies using the Grubbs test at significance level \alpha = 0.05. The following variables had a significant outlier:
 
 Defensive Points per Game (p-value = 0.029)
 Rushing Yards per Game (p-value = 0.002)
@@ -366,6 +366,7 @@ ggplot(data = cfb_outlier, aes(x = `Off Points Per Game`, y = `Def Points Per Ga
 Investigating the Grubbs test for rushing yards per game being statistically significant a scatter plot was made with rushing yards per game on the x-axis and passing yards per game in the y-axis. Below is that plot.
 
 ```{r}
+#| warning: false
 # making highlight variable for graph identification
 cfb_2026_offense_outlier <- cfb_2026_offense |>
   mutate(Highlight = ifelse(Rushing.Yds > 260, "Outlier", "Normal"))
@@ -382,6 +383,8 @@ ggplot(data = cfb_2026_offense_outlier, aes(x = Rushing.Yds, y = Passing.Yds, co
 This plot shows four teams that stand out as clear outliers compared to the rest of the pack. Army, Navy, Air Force and Rice are all college football teams that seem to only run the ball on offense. Three out of the four teams average under 100 passing yards per game while all four average over 250 rushing yards per game with the military teams all averaging 300+. Every other team under 150 passing yards per game averaged less than 200 rushing yards per game. This makes sense for the military teams but Rice is a surprise. But does having that few passing yards and that many rushing yards lead to wins or does it make being a one dimensional team harder to get wins.
 
 ```{r}
+#| warning: false
+# highlight variable for graph identification 
 passing_outlier <- cfb_2026_offense |>
   mutate(Highlight = ifelse(Passing.Yds < 100 & `Overall W` > 5, "Outlier", "Normal"))
 
@@ -400,15 +403,17 @@ ggplot(data = passing_outlier, aes(x = Passing.Yds, y = `Overall W`, color = Hig
   theme(plot.title = element_text(face = "bold"))
 ```
 
-This plot shows passing yards per game on the x-axis and total wins on the y-axis. Looking at this plot there is a pretty clear positive correlation between passing yards per game and total wins. Most teams with fewer passing yards tend to have less wins outside of 2 major outliers. Army and Air Force show up again having fewer than 100 passing yards. At that level they should be around 3 to 4 wins. Army has 6 wins while Air Force has 9 wins on the year. That is way above the predicted wins line. 
+Looking at the relationship between passing yards and wins, there is a loose positive correlation at 0.283. Most teams with fewer passing yards tend to have less wins outside of 2 major outliers. Army and Air Force show up again having fewer than 100 passing yards. At that level they should be around 3 to 4 wins. Army has 6 wins while Air Force has 9 wins on the year. That is way above the predicted wins line. 
 
 In college football the AP Poll is the main way teams are given rankings to show how well they play and how good of a team they are. Some teams might have a high powered offense that gives them a high ranking and might have stiff defenses that makes them better. Below are some comparisons between different statistics and if they have an impact on teams being higher or lower in the AP Poll.
 
 ```{r}
+#| warning: false
 ggplot(data = cfb_2026_offense |> filter(!is.na(`AP Rank`)), 
        aes(x = Passing.Yds, y = `AP Rank`)) + 
   geom_point(size = 2, alpha = 0.8) +
   scale_y_reverse(breaks = 1:25) +
+  geom_smooth(aes(group = 1), method = "lm", se = FALSE, color = "blue") +
   geom_text_repel(aes(label = School), size = 3) +
   labs(title = "Does Passing Production Translate to a Higher AP Ranking?",
        x = "Passing Yards Per Game",
@@ -420,10 +425,12 @@ ggplot(data = cfb_2026_offense |> filter(!is.na(`AP Rank`)),
 Above is a plot with passing yards per game on the x-axis and AP Poll Rank on the y-axis. Looking at this plot there doesn't seem to be any strong relationship between pass yards per game and AP Poll Rank outside of 3 teams. Tennessee, Iowa, and New Mexico being in the AP Poll top 25 while having less than 200 passing yards per game (Tennessee and New Mexico under 150) is very surprising. Rushing yards per game may tell a different story and show way these teams are in the AP top 25.
 
 ```{r}
+#| warning: false
 ggplot(data = cfb_2026_offense |> filter(!is.na(`AP Rank`)), 
        aes(x = Rushing.Yds, y = `AP Rank`)) + 
   geom_point(size = 2, alpha = 0.8) +
   scale_y_reverse(breaks = 1:25) +
+  geom_smooth(aes(group = 1), method = "lm", se = FALSE, color = "blue") +
   geom_text_repel(aes(label = School), size = 3) +
   labs(title = "Does Rushing Production Translate to a Higher AP Ranking?",
        x = "Rushing Yards Per Game",
@@ -432,15 +439,17 @@ ggplot(data = cfb_2026_offense |> filter(!is.na(`AP Rank`)),
   theme(plot.title = element_text(face = "bold"))
 ```
 
-The plot with rushing yards on the x-axis instead of passing yards does seem to have a positive relationship between AP Poll Rank and rushing yards per game. Generally the teams with more rushing yards per game are higher on the poll, with a few exceptions. Nine out of the ten teams in the top ten of the AP Poll average around 175 yards per game or more (outside of Texas). 
+There seems to be a positive relationship between AP Poll Rank and rushing yards per game. Generally the teams with more rushing yards per game are higher on the poll, with a few exceptions. Nine out of the ten teams in the top ten of the AP Poll average around 175 yards per game or more (outside of Texas). 
 
 Defense is also a big part of how a team succeeds. Lets see how defensive points allowed per game has an affect on the AP Poll Rankings. 
 
 ```{r}
+#| warning: false
 ggplot(data = cfb_2026_defense |> filter(!is.na(`AP Rank`)), 
        aes(x = Pts.Against, y = `AP Rank`)) + 
   geom_point(size = 2, alpha = 0.8) +
   scale_y_reverse(breaks = 1:25) +
+  geom_smooth(aes(group = 1), method = "lm", se = FALSE, color = "blue") +
   geom_text_repel(aes(label = School), size = 3) +
   labs(title = "Does a Stronger Defense Translate to a Higher AP Ranking?",
        x = "Points Allowed Per Game",
@@ -449,17 +458,19 @@ ggplot(data = cfb_2026_defense |> filter(!is.na(`AP Rank`)),
   theme(plot.title = element_text(face = "bold"))
 ```
 
-There seems to be a clear relationship between the strong teams and a good defense. The teams higher on the AP Poll tend to have a very low amount of points given up per game. Teams with higher points allowed tend to be lower on the AP Poll. Seven of the top ten teams have less than 18 points allowed per game. 
+There seems to show a clear relationship between the strong teams and a good defense. The teams higher on the AP Poll tend to have a very low amount of points given up per game. Teams with higher points allowed tend to be lower on the AP Poll. Seven of the top ten teams have less than 18 points allowed per game. 
 
-Now does having a higher AP Poll rank preseason lead to more wins. Below is a plot that shows that relationship. 
+Now does having a higher AP Poll rank preseason lead to more wins? Below is a plot that shows that relationship. 
 
 ```{r}
+#| warning: false
 ggplot(data = cfb |> filter(!(School == "Indiana" & Season == 2025)), 
        aes(x = `AP Pre`, y = `Overall W`)) + 
   geom_point(color = "grey", size = 2, alpha = 0.7,
              position = "jitter") +
   geom_point(data = cfb |> filter(School == "Indiana", Season == 2025),
              color = "red", size = 3) +
+  geom_smooth(aes(group = 1), method = "lm", se = FALSE, color = "blue") +
   geom_text_repel(data = cfb |> filter(School == "Indiana", Season == 2025),
                   aes(label = "Indiana 2025"),
                   color = "red", size = 4) +
@@ -471,9 +482,55 @@ ggplot(data = cfb |> filter(!(School == "Indiana" & Season == 2025)),
   theme(plot.title = element_text(face = "bold"))
 ```
 
-This plot doesn't have much of a relationship between preseason rank and total wins. The only and biggest outlier is Indiana in 2025 where they went 16-0 and won the national championship and a historic turnaround for the program.
+This plot doesn't show much of a relationship between preseason rank and total wins. The only and biggest potential outlier is Indiana in 2025 where they went 16-0 and won the national championship and a historic turnaround for the program.
 
+## 2.4 Data Modeling
+
+We decided to create a model using the 2026 data to identify which variables were the strongest predictors of wins among college football teams. Our initial model choice was a multiple linear regression model where the variables we chose were all the variables we were given that could reasonably be justified to have some sort of effect on wins. We assumed that each variable had a linear relationship with the percentage of wins. 
+
+
+```{r}
+# joining offensive and defensive 2026 data
+joined_data <- cfb_2026 %>%
+  left_join(offense, by = "School", suffix = c("", "_off")) %>%
+  left_join(defense, by = "School", suffix = c("_off", "_def"))
+
+# linear model with all variables
+initial_model <- lm(`Overall Pct` ~ Conf + SOS + Passing.Pct_off + Rushing.Avg_off + Total.Yds_off + Turnovers.Tot_off + Penalties.Yds_off + Passing.Pct_def + Rushing.Avg_def + Total.Yds_def + Turnovers.Tot_def + Penalties.Yds_def, data = joined_data)
+
+summary(initial_model)
+```
+
+However, not every variable may have a significant impact on the wins. Those which are not will be removed (\alpha = 0.05), leaving average yards per rushing attempt for both offense and defense, total offensive yards, offensive turnovers, defensive takeaways, offensive penalties, and defensive completion percentage allowed.
+
+```{r}
+# model with only statistically significant variables
+new_model <- lm(`Overall Pct` ~ Rushing.Avg_off + Total.Yds_off + Turnovers.Tot_off + Penalties.Yds_off + Passing.Pct_def + Rushing.Avg_def + Turnovers.Tot_def, data = joined_data)
+
+summary(new_model)
+```
 
 # 3. Results
 
+The results of our analysis brings out some pretty interesting results that show the relationship of how a college football team performs and team statistics for every team. Exploratory data analysis methods such as Grubbs tests, linear regression models and data visualizations, were used to find and identify outliers, look for statistically significant football stats, and see how the data is shaped to see if there are any obvious trends. 
+
+Findings from Grubbs tests helped us identify outliers for these statistics from different college football teams. Colorado State is a massive outlier when it comes to defensive points per game. They gave up over 47 points per game on defense. Giving up that many points per game is a losing formula. Below is their 2026 schedule. 
+
+<div style="text-align: center;">
+
+**Colorado State's Games This Season**
+
+![](colorado_state_schedule.png)
+
+After removing the insignificant variables and refitting the model, the adjusted R² increased from  67.75% to 68.73%. This means that our final model explains 68.73% of the variation in wins among college football teams. This is a fairly strong result, especially considering the inherent uncertainty and unpredictability of football and sports in general.
+
 # 4. Conclusion
+
+The goal of this analysis was to find statistics in college football that are most impactful in predicting a team's success in terms of wins and losses. Many relationships between offensive and defensive statistics were found to have large impacts on total wins (outside of some outliers). Passing yards had a positive relationship with total wins. Although for teams like Army and Air Force who both average under 100 passing yards a game can still find ways to win games. Looking at AP Poll ranks, passing productions does not seem to have a very strong relationship with ranking higher. On the flip side a stronger rushing attack does tend to have a slight impact on how high a team ranks, with almost all of the top 10 having over 174 rush yards per game. On the other side of the ball, having a strong defense does seem to lead to having a higher ranking with 7 of the top ten teams allowing under 18 points per game. Last visualization shows that having a higher Preseason AP Poll Rank doesn't lead to more wins with the biggest outlier being 20th ranked Indiana going 16-0 and winning the national championship in 2025.
+
+In addition to these findings, our multiple linear regression model helped identify which offensive and defensive statistics were the strongest predictors of team win percentage. The final model explained 68.73% of the variation in win percentage, suggesting that the statistics we analyzed do a relatively good job of explaining differences in team success. However, the remaining unexplained variation highlights how difficult it is to predict success in college football using statistics alone. Factors such as injuries, coaching, and other unpredictable aspects of the game can also influence a team’s performance. 
+
+Further model analysis could explore alternative approaches, such as binomial or beta regression, which may be better suited for predicting win percentages. Unlike standard multiple linear regression, these approaches account for the bounded nature of win percentages, which must fall between 0 and 1. This is a limitation of our current model, as linear regression can produce predictions outside of this range.
+
+Overall, our modeling results reinforce many of the relationships found throughout our EDA in showing that no combination of statistics can fully account for the uncertainty of college football.
+
