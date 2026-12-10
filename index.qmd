@@ -18,7 +18,13 @@ For the college football data our group will be using season standings data from
 
 ## 2.2 Data Cleaning
 
+After the data was collected using csv files and read into R, data cleaning was performed to get the data into a usable form using the tidyverse package. The first row of data was removed as the headers were read in as an observation. The column names were renamed according to offense, defense, and team statistics to provide consistent names across each data set. A variable denoted as Season was added to each standings data set to distinguish between seasons (2024, 2025, 2026) after joining. All values defaulted to the character variable type in each data set so we had to type cast as numeric for each variable which required it. These were done for both the standings data sets and the offense and defense data sets (season variable was not added to offense and defense data). These were important steps to be able to join data sets together using left join on school to get all the data in one.
+
+A left join was used to combine all the standings data for 2024, 2025, and 2026 together into one central data set by the school variable. Additionally, we created two datasets for the 2026 season in-game statistics: offensive and defensive. The key for this data is school once again.
+
+
 ## 2.3 Exploratory Data Analysis
+
 
 ```{r}
 cfb_outlier = cfb %>%
