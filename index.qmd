@@ -1,0 +1,21 @@
+---
+title: "Predicting Season Outcomes of College Football"
+author: "Rayne Aurit, Tyler Brown, Colton Haight"
+
+format:
+  html:
+    code-fold: true
+    code-summary: "Code"
+---
+
+# 1. Intro and Motivation
+
+# 2. Data Collection
+
+# 3. Data Cleaning
+
+# 4. Exploratory Data Analysis
+
+# 5. Modeling
+
+# 6. Conclusion
