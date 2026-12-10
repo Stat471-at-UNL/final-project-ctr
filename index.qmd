@@ -10,17 +10,305 @@ format:
 
 # 1. Intro and Motivation
 
+Sports are a very fast paced and quick changing activity with many different factors that go into game performance. College football may just be at the height of this. There are many different factors that can influence the outcome of a game. Points per game, passing yards, points against per game, strength of schedule (SOS) and more can all influence how a team performs and how many games they will win.
+
+As college football fans, our group wants to look at this data and see how these different types of team statistics can tell us how a team will perform and if that performance leads to a win. From analyzing this data we want to find patterns and what the best teams excel at which leads to them getting more wins. 
+
 # 2. Methods
 
 ## 2.1 Data Collection
 
 For the college football data our group will be using season standings data from 2024 through 2026 from [sports-reference.com](sports-reference.com). We will also be using team offensive and defensive statistics for the 2026 (current) season. The version of this data was last collected/updated on 12/7/2026. The season standings data contains school wins, losses, and win% for both conference and overall total games. This data also shows offensive points per game (ppg), defensive ppg, strength of schedule (SOS), and AP Poll ranks for Preseason, Highest rank, and current rank. The offensive and defensive statistics for the 2026 season show points, passing statistics for and against (yards, attempts, completion, completion%, TD), rushing statistics for and against (yards, attempts, avg, TD), total plays, total yards, first down statistics, penalty statistics, and turnover statistics. The data was collected by downloading csv files from the website and reading them into R. Data manipulation was used to make the data usable for modeling and visualizations using the tidyverse package. The outliers package was used to perform the Grubbs Test on specific statistics of this data to see which of these metrics are statistically significant to find outliers in the data sets.
 
+```{r}
+library(tidyverse)
+cfb_2024 <- read.csv("sportsref_2024_cfb.csv")
+
+cfb_2024 <- cfb_2024|>
+  slice(-1)
+
+cfb_2024 <- cfb_2024|>
+  rename(
+    Rk = X,
+    School = X.1,
+    Conf = X.2,
+    "Overall W" = Overall,
+    "Overall L" = X.3,
+    "Overall Pct" = X.4,
+    "Conference W" = Conference,
+    "Conference L" = X.5,
+    "Conference Pct" = X.6,
+    "Off Points Per Game" = Points.Per.Game,
+    "Def Points Per Game" = X.7,
+    SOS = X.8,
+    "AP Pre" = Polls,
+    "AP High" = X.9,
+    "AP Rank" = X.10,
+    Notes = X.11
+  ) |>
+  mutate(
+    Season = 2024
+  )
+
+cfb_2024 <- cfb_2024 |>
+  mutate(
+    Rk = as.numeric(Rk),
+    `Overall W` = as.numeric(`Overall W`),
+    `Overall L` = as.numeric(`Overall L`),
+    `Overall Pct` = as.numeric(`Overall Pct`),
+    `Conference W` = as.numeric(`Conference W`),
+    `Conference L` = as.numeric(`Conference L`),
+    `Conference Pct` = as.numeric(`Conference Pct`),
+    `Off Points Per Game` = as.numeric(`Off Points Per Game`),
+    `Def Points Per Game` = as.numeric(`Def Points Per Game`),
+    SRS = as.numeric(SRS),
+    SOS = as.numeric(SOS),
+    `AP Pre` = as.numeric(`AP Pre`),
+    `AP High` = as.numeric(`AP High`),
+    `AP Rank` = as.numeric(`AP Rank`)
+  )
+  
+
+cfb_2025 <- read.csv("sportsref_2025_cfb.csv")
+
+cfb_2025 <- cfb_2025|>
+  slice(-1)
+
+cfb_2025 <- cfb_2025|>
+  rename(
+    Rk = X,
+    School = X.1,
+    Conf = X.2,
+    "Overall W" = Overall,
+    "Overall L" = X.3,
+    "Overall Pct" = X.4,
+    "Conference W" = Conference,
+    "Conference L" = X.5,
+    "Conference Pct" = X.6,
+    "Off Points Per Game" = Points.Per.Game,
+    "Def Points Per Game" = X.7,
+    SOS = X.8,
+    "AP Pre" = Polls,
+    "AP High" = X.9,
+    "AP Rank" = X.10,
+    Notes = X.11
+  ) |>
+  mutate(
+    Season = 2025
+  )
+
+cfb_2025 <- cfb_2025|>
+  mutate(
+    Rk = as.numeric(Rk),
+    `Overall W` = as.numeric(`Overall W`),
+    `Overall L` = as.numeric(`Overall L`),
+    `Overall Pct` = as.numeric(`Overall Pct`),
+    `Conference W` = as.numeric(`Conference W`),
+    `Conference L` = as.numeric(`Conference L`),
+    `Conference Pct` = as.numeric(`Conference Pct`),
+    `Off Points Per Game` = as.numeric(`Off Points Per Game`),
+    `Def Points Per Game` = as.numeric(`Def Points Per Game`),
+    SRS = as.numeric(SRS),
+    SOS = as.numeric(SOS),
+    `AP Pre` = as.numeric(`AP Pre`),
+    `AP High` = as.numeric(`AP High`),
+    `AP Rank` = as.numeric(`AP Rank`)
+  )
+
+cfb_2026 <- read.csv("sportsref_2026_cfb.csv")
+
+cfb_2026 <- cfb_2026|>
+  slice(-1)
+
+cfb_2026 <- cfb_2026|>
+  rename(
+    Rk = X,
+    School = X.1,
+    Conf = X.2,
+    "Overall W" = Overall,
+    "Overall L" = X.3,
+    "Overall Pct" = X.4,
+    "Conference W" = Conference,
+    "Conference L" = X.5,
+    "Conference Pct" = X.6,
+    "Off Points Per Game" = Points.Per.Game,
+    "Def Points Per Game" = X.7,
+    SOS = X.8,
+    "AP Rank" = Polls,
+    "AP Pre" = X.9,
+    "AP High" = X.10,
+    Notes = X.11
+  ) |>
+  mutate(
+    Season = 2026
+  )
+
+cfb_2026 <- cfb_2026|>
+  mutate(
+    Rk = as.numeric(Rk),
+    `Overall W` = as.numeric(`Overall W`),
+    `Overall L` = as.numeric(`Overall L`),
+    `Overall Pct` = as.numeric(`Overall Pct`),
+    `Conference W` = as.numeric(`Conference W`),
+    `Conference L` = as.numeric(`Conference L`),
+    `Conference Pct` = as.numeric(`Conference Pct`),
+    `Off Points Per Game` = as.numeric(`Off Points Per Game`),
+    `Def Points Per Game` = as.numeric(`Def Points Per Game`),
+    SRS = as.numeric(SRS),
+    SOS = as.numeric(SOS),
+    `AP Rank` = as.numeric(`AP Rank`),
+    `AP Pre` = as.numeric(`AP Pre`),
+    `AP High` = as.numeric(`AP High`)
+  )
+
+head(cfb_2024)
+
+offense <- read.csv("offense_stats_2026.csv")
+offense <- offense |>
+  slice(-1) 
+
+offense <- offense |> rename(
+  Rk = X,
+  School = X.1,
+  G = X.2,
+  Pts = X.3,
+  Passing.Cmp = Passing,
+  Passing.Att = X.4,
+  Passing.Pct = X.5,
+  Passing.Yds = X.6,
+  Passing.TD = X.7,
+  Rushing.Att = Rushing,
+  Rushing.Yds = X.8,
+  Rushing.Avg = X.9,
+  Rushing.TD = X.10,
+  Total.Offense.Plays = Total.Offense,
+  Total.Yds = X.11,
+  Avg.Yds = X.12,
+  First.Downs.Pass = First.Downs, 
+  First.Downs.Rush = X.13, 
+  First.Downs.Pen = X.14, 
+  First.Downs.Tot = X.15, 
+  Penalties.No. = Penalties, 
+  Penalties.Yds = X.16,
+  Turnovers.Fum = Turnovers, 
+  Turnovers.Int = X.17,
+  Turnovers.Tot = X.18
+) 
+offense <- offense |> 
+  mutate(
+    Rk = as.numeric(Rk),
+    G = as.numeric(G),
+    Pts = as.numeric(Pts),
+    Passing.Cmp = as.numeric(Passing.Cmp),
+    Passing.Att = as.numeric(Passing.Att),
+    Passing.Pct = as.numeric(Passing.Pct),
+    Passing.Yds = as.numeric(Passing.Yds),
+    Passing.TD = as.numeric(Passing.TD),
+    Rushing.Att = as.numeric(Rushing.Att),
+    Rushing.Yds = as.numeric(Rushing.Yds),
+    Rushing.Avg = as.numeric(Rushing.Avg),
+    Rushing.TD = as.numeric(Rushing.TD),
+    Total.Offense.Plays = as.numeric(Total.Offense.Plays),
+    Total.Yds = as.numeric(Total.Yds),
+    Avg.Yds = as.numeric(Avg.Yds),
+    First.Downs.Pass = as.numeric(First.Downs.Pass),
+    First.Downs.Rush = as.numeric(First.Downs.Rush),
+    First.Downs.Pen = as.numeric(First.Downs.Pen),
+    First.Downs.Tot = as.numeric(First.Downs.Tot),
+    Penalties.No. = as.numeric(Penalties.No.),
+    Penalties.Yds = as.numeric(Penalties.Yds),
+    Turnovers.Fum = as.numeric(Turnovers.Fum),
+    Turnovers.Int = as.numeric(Turnovers.Int),
+    Turnovers.Tot = as.numeric(Turnovers.Tot)
+  )
+
+head(offense)
+
+
+defense <- read.csv("defense.csv")
+
+defense <- defense |>
+  slice(-1)
+
+defense <- defense|>
+  rename(
+    Rk = X,
+    School = X.1,
+    G = X.2,
+    Pts.Against = X.3,
+    Passing.Cmp = Passing,
+    Passing.Att = X.4,
+    Passing.Pct = X.5,
+    Passing.Yds = X.6,
+    Passing.TD = X.7,
+    Rushing.Att = Rushing,
+    Rushing.Yds = X.8,
+    Rushing.Avg = X.9,
+    Rushing.TD = X.10,
+    Total.Offense.Plays = Total.Offense,
+    Total.Yds = X.11,
+    Avg.Yds = X.12,
+    First.Downs.Pass = First.Downs, 
+    First.Downs.Rush = X.13, 
+    First.Downs.Pen = X.14, 
+    First.Downs.Tot = X.15, 
+    Penalties.No. = Penalties, 
+    Penalties.Yds = X.16,
+    Turnovers.Fum = Turnovers, 
+    Turnovers.Int = X.17,
+    Turnovers.Tot = X.18
+  ) 
+defense <- defense |>
+  mutate(
+    Rk = as.numeric(Rk),
+    G = as.numeric(G),
+    Pts.Against = as.numeric(Pts.Against),
+    Passing.Cmp = as.numeric(Passing.Cmp),
+    Passing.Att = as.numeric(Passing.Att),
+    Passing.Pct = as.numeric(Passing.Pct),
+    Passing.Yds = as.numeric(Passing.Yds),
+    Passing.TD = as.numeric(Passing.TD),
+    Rushing.Att = as.numeric(Rushing.Att),
+    Rushing.Yds = as.numeric(Rushing.Yds),
+    Rushing.Avg = as.numeric(Rushing.Avg),
+    Rushing.TD = as.numeric(Rushing.TD),
+    Total.Offense.Plays = as.numeric(Total.Offense.Plays),
+    Total.Yds = as.numeric(Total.Yds),
+    Avg.Yds = as.numeric(Avg.Yds),
+    First.Downs.Pass = as.numeric(First.Downs.Pass),
+    First.Downs.Rush = as.numeric(First.Downs.Rush),
+    First.Downs.Pen = as.numeric(First.Downs.Pen),
+    First.Downs.Tot = as.numeric(First.Downs.Tot),
+    Penalties.No. = as.numeric(Penalties.No.),
+    Penalties.Yds = as.numeric(Penalties.Yds),
+    Turnovers.Fum = as.numeric(Turnovers.Fum),
+    Turnovers.Int = as.numeric(Turnovers.Int),
+    Turnovers.Tot = as.numeric(Turnovers.Tot)
+  )
+
+head(defense)
+
+```
+
 ## 2.2 Data Cleaning
 
 After the data was collected using csv files and read into R, data cleaning was performed to get the data into a usable form using the tidyverse package. The first row of data was removed as the headers were read in as an observation. The column names were renamed according to offense, defense, and team statistics to provide consistent names across each data set. A variable denoted as Season was added to each standings data set to distinguish between seasons (2024, 2025, 2026) after joining. All values defaulted to the character variable type in each data set so we had to type cast as numeric for each variable which required it. These were done for both the standings data sets and the offense and defense data sets (season variable was not added to offense and defense data). These were important steps to be able to join data sets together using left join on school to get all the data in one.
 
+The `skimr` package was used to skim all the data sets that we want to analyze to look for missingness that may be present in the data sets. After the skim missingness was found in these variables: Conference W, Conference L, Conference Pct, AP Pre, AP High, and AP Rank. AP ranks (Pre, High, and Rank) are given to the top 25 teams per year while the rest of the teams are unranked causing NA values. Another reason for conference W/L/Pct could be because some teams don't play in their conference. 
+
+```{r}
+library(skimr)
+
+#simple scan
+skim(cfb_2024)
+skim(cfb_2025)
+skim(cfb_2026)
+skim(offense)
+skim(defense)
+```
+
 A left join was used to combine all the standings data for 2024, 2025, and 2026 together into one central data set by the school variable. Additionally, we created two datasets for the 2026 season in-game statistics: offensive and defensive. The key for this data is school once again.
+
 
 
 ## 2.3 Exploratory Data Analysis
