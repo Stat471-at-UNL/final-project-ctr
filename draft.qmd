@@ -496,7 +496,7 @@ ggplot(data = cfb |> filter(!(School == "Indiana" & Season == 2025)),
 ## 4. Modeling
 
 ```{r}
-joined_data <- joined_data <- cfb_2026 %>%
+joined_data <- cfb_2026 %>%
   left_join(offense, by = "School", suffix = c("", "_off")) %>%
   left_join(defense, by = "School", suffix = c("_off", "_def"))
 
