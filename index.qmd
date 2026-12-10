@@ -363,7 +363,7 @@ ggplot(data = cfb_outlier, aes(x = `Off Points Per Game`, y = `Def Points Per Ga
   theme(plot.title = element_text(face = "bold"))
 ```
 
-For perspective, the following is the final scoring of their 2026 season.
+For perspective, the following is the final scoring of their 2026 season. They gave up over 47 points per game on defense. Giving up that many points per game is a losing formula. 
 
 ![](colorado_state_schedule.png){fig-align="center" width=40%}
 
@@ -519,7 +519,7 @@ summary(new_model)
 
 The results of our analysis brings out some pretty interesting results that show the relationship of how a college football team performs and team statistics for every team. Exploratory data analysis methods such as Grubbs tests, linear regression models and data visualizations, were used to find and identify outliers, look for statistically significant football stats, and see how the data is shaped to see if there are any obvious trends. 
 
-Findings from Grubbs tests helped us identify outliers for these statistics from different college football teams. For example, Colorado State is a massive outlier when it comes to defensive points per game. They gave up over 47 points per game on defense. Giving up that many points per game is a losing formula. Below is their 2026 schedule. 
+Findings from Grubbs tests helped us identify outliers for these statistics from different college football teams. For example, Colorado State is a massive outlier when it comes to defensive points per game. Despite the existence of outliers, they were are all plausible scenarios and none were removed in the creation of the model.
 
 After removing the insignificant variables and refitting the model, the adjusted R² increased from  67.75% to 68.73%. This means that our final model explains 68.73% of the variation in wins among college football teams. This is a fairly strong result, especially considering the inherent uncertainty and unpredictability of football and sports in general.
 
