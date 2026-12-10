@@ -422,28 +422,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="exploratory-data-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="exploratory-data-analysis">2.3 Exploratory Data Analysis</h2>
+<p>After the data was in a workable format, we investigated potential anomalies using the Grubbs test at significance level /alpha = 0.05. The following variables had a significant outlier:</p>
+<p>Defensive Points per Game (p-value = 0.029) Rushing Yards per Game (p-value = 0.002) Turnovers (p-value = 0.026) Total Yards (p-value = 0.006) Penalty Yards (p-value = 0.032)</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(outliers)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># statistically significant outliers</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">grubbs.test</span>(cfb<span class="sc">$</span><span class="st">`</span><span class="at">Def Points Per Game</span><span class="st">`</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">grubbs.test</span>(cfb_2026_offense<span class="sc">$</span>Rushing.Yds)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">grubbs.test</span>(cfb_2026_defense<span class="sc">$</span>Turnovers.Tot)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">grubbs.test</span>(cfb_2026_defense<span class="sc">$</span>Total.Yds)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">grubbs.test</span>(cfb_2026_defense<span class="sc">$</span>Penalties.Yds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<p>The school which held the defensive points per game outlier was Colorado State, which observed an average of 47.8 points. Looking at the school relative to the others with inclusion of offensive points, we see that Colorado State games tend to be a lot higher scoring on both sides. Typically, there is a negative correlation between offensive and defensive points.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cfb_outlier <span class="ot">=</span> cfb <span class="sc">%&gt;%</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Highlight =</span> <span class="fu">ifelse</span>(<span class="st">`</span><span class="at">Def Points Per Game</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">47</span>, <span class="st">"Outlier"</span>, <span class="st">"Normal"</span>))</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> cfb_outlier, <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">Off Points Per Game</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">Def Points Per Game</span><span class="st">`</span>, <span class="at">color =</span> Highlight)) <span class="sc">+</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">ifelse</span>(Highlight <span class="sc">==</span> <span class="st">"Outlier"</span>, School, <span class="st">""</span>)), <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Colorado State's High-Powered Offense Comes With Defensive Struggles"</span>,</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Offensive Points Per Game"</span>,</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Defensive Points Per Game"</span>) <span class="sc">+</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Outlier"</span> <span class="ot">=</span> <span class="st">"red"</span>, <span class="st">"Normal"</span> <span class="ot">=</span> <span class="st">"grey"</span>)) <span class="sc">+</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># making highlight variable for graph identification</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>cfb_outlier <span class="ot">=</span> cfb <span class="sc">%&gt;%</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Highlight =</span> <span class="fu">ifelse</span>(<span class="st">`</span><span class="at">Def Points Per Game</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">47</span>, <span class="st">"Outlier"</span>, <span class="st">"Normal"</span>))</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Colorado State University Def Points outlier</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> cfb_outlier, <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">Off Points Per Game</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">Def Points Per Game</span><span class="st">`</span>, <span class="at">color =</span> Highlight)) <span class="sc">+</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">ifelse</span>(Highlight <span class="sc">==</span> <span class="st">"Outlier"</span>, School, <span class="st">""</span>)), <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Colorado State's High-Powered Offense Comes With Defensive Struggles"</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Offensive Points Per Game"</span>,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Defensive Points Per Game"</span>) <span class="sc">+</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Outlier"</span> <span class="ot">=</span> <span class="st">"red"</span>, <span class="st">"Normal"</span> <span class="ot">=</span> <span class="st">"grey"</span>)) <span class="sc">+</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -453,13 +465,285 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>Investigating the Grubbs test for rushing yards per game being statistically significant a scatter plot was made with rushing yards per game on the x-axis and passing yards per game in the y-axis. Below is that plot.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># making highlight variable for graph identification</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>cfb_2026_offense_outlier <span class="ot">&lt;-</span> cfb_2026_offense <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Highlight =</span> <span class="fu">ifelse</span>(Rushing.Yds <span class="sc">&gt;</span> <span class="dv">260</span>, <span class="st">"Outlier"</span>, <span class="st">"Normal"</span>))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> cfb_2026_offense_outlier, <span class="fu">aes</span>(<span class="at">x =</span> Rushing.Yds, <span class="at">y =</span> Passing.Yds, <span class="at">color =</span> Highlight)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_text_repel</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">ifelse</span>(Highlight <span class="sc">==</span> <span class="st">"Outlier"</span>, School, <span class="st">""</span>)), <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Military Schools and... Rice? A Shared Love for the Run Game"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Rushing Yards Per Game"</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Passing Yards Per Game"</span>) <span class="sc">+</span> </span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Outlier"</span> <span class="ot">=</span> <span class="st">"red"</span>, <span class="st">"Normal"</span> <span class="ot">=</span> <span class="st">"grey"</span>), <span class="at">na.translate =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span> </span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This plot shows four teams that stand out as clear outliers compared to the rest of the pack. Army, Navy, Air Force and Rice are all college football teams that seem to only run the ball on offense. Three out of the four teams average under 100 passing yards per game while all four average over 250 rushing yards per game with the military teams all averaging 300+. Every other team under 150 passing yards per game averaged less than 200 rushing yards per game. This makes sense for the military teams but Rice is a surprise. But does having that few passing yards and that many rushing yards lead to wins or does it make being a one dimensional team harder to get wins.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># highlight variable for graph identification </span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>passing_outlier <span class="ot">&lt;-</span> cfb_2026_offense <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Highlight =</span> <span class="fu">ifelse</span>(Passing.Yds <span class="sc">&lt;</span> <span class="dv">100</span> <span class="sc">&amp;</span> <span class="st">`</span><span class="at">Overall W</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="dv">5</span>, <span class="st">"Outlier"</span>, <span class="st">"Normal"</span>))</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> passing_outlier, <span class="fu">aes</span>(<span class="at">x =</span> Passing.Yds, <span class="at">y =</span> <span class="st">`</span><span class="at">Overall W</span><span class="st">`</span>, <span class="at">color =</span> Highlight)) <span class="sc">+</span> </span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">group =</span> <span class="dv">1</span>), <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">ifelse</span>(Highlight <span class="sc">==</span> <span class="st">"Outlier"</span>, School, <span class="st">""</span>)), <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="cn">Inf</span>, <span class="at">y =</span> <span class="cn">Inf</span>,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"r = "</span>, <span class="fu">round</span>(<span class="fu">cor</span>(passing_outlier<span class="sc">$</span>Passing.Yds, passing_outlier<span class="sc">$</span><span class="st">`</span><span class="at">Overall W</span><span class="st">`</span>, <span class="at">use =</span> <span class="st">"complete.obs"</span>), <span class="dv">3</span>)),</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>           <span class="at">hjust =</span> <span class="fl">1.1</span>, <span class="at">vjust =</span> <span class="fl">2.25</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Does a Strong Passing Game Translate to More Wins?"</span>,</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Passing Yards Per Game"</span>,</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Total Wins"</span>) <span class="sc">+</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Outlier"</span> <span class="ot">=</span> <span class="st">"red"</span>, <span class="st">"Normal"</span> <span class="ot">=</span> <span class="st">"grey"</span>), <span class="at">na.translate =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Looking at the relationship between passing yards and wins, there is a loose positive correlation at 0.283. Most teams with fewer passing yards tend to have less wins outside of 2 major outliers. Army and Air Force show up again having fewer than 100 passing yards. At that level they should be around 3 to 4 wins. Army has 6 wins while Air Force has 9 wins on the year. That is way above the predicted wins line.</p>
+<p>In college football the AP Poll is the main way teams are given rankings to show how well they play and how good of a team they are. Some teams might have a high powered offense that gives them a high ranking and might have stiff defenses that makes them better. Below are some comparisons between different statistics and if they have an impact on teams being higher or lower in the AP Poll.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> cfb_2026_offense <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(<span class="st">`</span><span class="at">AP Rank</span><span class="st">`</span>)), </span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> Passing.Yds, <span class="at">y =</span> <span class="st">`</span><span class="at">AP Rank</span><span class="st">`</span>)) <span class="sc">+</span> </span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_reverse</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">25</span>) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">group =</span> <span class="dv">1</span>), <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="fu">aes</span>(<span class="at">label =</span> School), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Does Passing Production Translate to a Higher AP Ranking?"</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Passing Yards Per Game"</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"AP Poll Ranking"</span>) <span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Above is a plot with passing yards per game on the x-axis and AP Poll Rank on the y-axis. Looking at this plot there doesn’t seem to be any strong relationship between pass yards per game and AP Poll Rank outside of 3 teams. Tennessee, Iowa, and New Mexico being in the AP Poll top 25 while having less than 200 passing yards per game (Tennessee and New Mexico under 150) is very surprising. Rushing yards per game may tell a different story and show way these teams are in the AP top 25.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> cfb_2026_offense <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(<span class="st">`</span><span class="at">AP Rank</span><span class="st">`</span>)), </span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> Rushing.Yds, <span class="at">y =</span> <span class="st">`</span><span class="at">AP Rank</span><span class="st">`</span>)) <span class="sc">+</span> </span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_reverse</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">25</span>) <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">group =</span> <span class="dv">1</span>), <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="fu">aes</span>(<span class="at">label =</span> School), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Does Rushing Production Translate to a Higher AP Ranking?"</span>,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Rushing Yards Per Game"</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"AP Poll Ranking"</span>) <span class="sc">+</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>There seems to be a positive relationship between AP Poll Rank and rushing yards per game. Generally the teams with more rushing yards per game are higher on the poll, with a few exceptions. Nine out of the ten teams in the top ten of the AP Poll average around 175 yards per game or more (outside of Texas).</p>
+<p>Defense is also a big part of how a team succeeds. Lets see how defensive points allowed per game has an affect on the AP Poll Rankings.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> cfb_2026_defense <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(<span class="st">`</span><span class="at">AP Rank</span><span class="st">`</span>)), </span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> Pts.Against, <span class="at">y =</span> <span class="st">`</span><span class="at">AP Rank</span><span class="st">`</span>)) <span class="sc">+</span> </span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_reverse</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">25</span>) <span class="sc">+</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">group =</span> <span class="dv">1</span>), <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="fu">aes</span>(<span class="at">label =</span> School), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Does a Stronger Defense Translate to a Higher AP Ranking?"</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Points Allowed Per Game"</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"AP Poll Ranking"</span>) <span class="sc">+</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>There seems to show a clear relationship between the strong teams and a good defense. The teams higher on the AP Poll tend to have a very low amount of points given up per game. Teams with higher points allowed tend to be lower on the AP Poll. Seven of the top ten teams have less than 18 points allowed per game.</p>
+<p>Now does having a higher AP Poll rank preseason lead to more wins? Below is a plot that shows that relationship.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> cfb <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span>(School <span class="sc">==</span> <span class="st">"Indiana"</span> <span class="sc">&amp;</span> Season <span class="sc">==</span> <span class="dv">2025</span>)), </span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">AP Pre</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">Overall W</span><span class="st">`</span>)) <span class="sc">+</span> </span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"grey"</span>, <span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">position =</span> <span class="st">"jitter"</span>) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> cfb <span class="sc">|&gt;</span> <span class="fu">filter</span>(School <span class="sc">==</span> <span class="st">"Indiana"</span>, Season <span class="sc">==</span> <span class="dv">2025</span>),</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">group =</span> <span class="dv">1</span>), <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="at">data =</span> cfb <span class="sc">|&gt;</span> <span class="fu">filter</span>(School <span class="sc">==</span> <span class="st">"Indiana"</span>, Season <span class="sc">==</span> <span class="dv">2025</span>),</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">aes</span>(<span class="at">label =</span> <span class="st">"Indiana 2025"</span>),</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>                  <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_reverse</span>() <span class="sc">+</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Does a Better Preseason Ranking Lead to More Wins?"</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Preseason AP Ranking"</span>,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Total Wins"</span>) <span class="sc">+</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This plot doesn’t show much of a relationship between preseason rank and total wins. The only and biggest potential outlier is Indiana in 2025 where they went 16-0 and won the national championship and a historic turnaround for the program.</p>
+</section>
+<section id="data-modeling" class="level2">
+<h2 class="anchored" data-anchor-id="data-modeling">2.4 Data Modeling</h2>
+<p>We decided to create a model using the 2026 data to identify which variables were the strongest predictors of wins among college football teams. Our initial model choice was a multiple linear regression model where the variables we chose were all the variables we were given that could reasonably be justified to have some sort of effect on wins. We assumed that each variable had a linear relationship with the percentage of wins.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># joining offensive and defensive 2026 data</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>joined_data <span class="ot">&lt;-</span> cfb_2026 <span class="sc">%&gt;%</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(offense, <span class="at">by =</span> <span class="st">"School"</span>, <span class="at">suffix =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"_off"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(defense, <span class="at">by =</span> <span class="st">"School"</span>, <span class="at">suffix =</span> <span class="fu">c</span>(<span class="st">"_off"</span>, <span class="st">"_def"</span>))</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co"># linear model with all variables</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>initial_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="st">`</span><span class="at">Overall Pct</span><span class="st">`</span> <span class="sc">~</span> Conf <span class="sc">+</span> SOS <span class="sc">+</span> Passing.Pct_off <span class="sc">+</span> Rushing.Avg_off <span class="sc">+</span> Total.Yds_off <span class="sc">+</span> Turnovers.Tot_off <span class="sc">+</span> Penalties.Yds_off <span class="sc">+</span> Passing.Pct_def <span class="sc">+</span> Rushing.Avg_def <span class="sc">+</span> Total.Yds_def <span class="sc">+</span> Turnovers.Tot_def <span class="sc">+</span> Penalties.Yds_def, <span class="at">data =</span> joined_data)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(initial_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = `Overall Pct` ~ Conf + SOS + Passing.Pct_off + Rushing.Avg_off + 
+    Total.Yds_off + Turnovers.Tot_off + Penalties.Yds_off + Passing.Pct_def + 
+    Rushing.Avg_def + Total.Yds_def + Turnovers.Tot_def + Penalties.Yds_def, 
+    data = joined_data)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-0.253514 -0.071493 -0.003172  0.060672  0.269608 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)          0.8192668  0.2988431   2.741 0.007122 ** 
+ConfAmerican        -0.0279750  0.0639633  -0.437 0.662693    
+ConfBig 12          -0.0120145  0.0470717  -0.255 0.799008    
+ConfBig Ten          0.0095792  0.0464035   0.206 0.836828    
+ConfCUSA            -0.0670753  0.0749238  -0.895 0.372575    
+ConfInd             -0.0517637  0.0916318  -0.565 0.573265    
+ConfMAC             -0.0328209  0.0801002  -0.410 0.682773    
+ConfMWC             -0.0628178  0.0767000  -0.819 0.414522    
+ConfPac-12          -0.0421513  0.0568673  -0.741 0.460110    
+ConfSEC              0.0609438  0.0565364   1.078 0.283369    
+ConfSun Belt (East) -0.0627203  0.0803009  -0.781 0.436411    
+ConfSun Belt (West) -0.0489865  0.0832974  -0.588 0.557655    
+SOS                 -0.0072639  0.0071378  -1.018 0.311026    
+Passing.Pct_off      0.0041657  0.0026747   1.557 0.122186    
+Rushing.Avg_off      0.0422261  0.0210477   2.006 0.047243 *  
+Total.Yds_off        0.0011325  0.0003283   3.450 0.000792 ***
+Turnovers.Tot_off   -0.1171318  0.0349773  -3.349 0.001106 ** 
+Penalties.Yds_off   -0.0022617  0.0011218  -2.016 0.046175 *  
+Passing.Pct_def     -0.0089715  0.0038689  -2.319 0.022215 *  
+Rushing.Avg_def     -0.0819809  0.0257798  -3.180 0.001905 ** 
+Total.Yds_def       -0.0004763  0.0004711  -1.011 0.314178    
+Turnovers.Tot_def    0.0874891  0.0351795   2.487 0.014359 *  
+Penalties.Yds_def    0.0012744  0.0014306   0.891 0.374938    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.1165 on 112 degrees of freedom
+  (3 observations deleted due to missingness)
+Multiple R-squared:  0.7305,    Adjusted R-squared:  0.6775 
+F-statistic:  13.8 on 22 and 112 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>However, not every variable may have a significant impact on the wins. Those which are not will be removed (/alpha = 0.05), leaving average yards per rushing attempt for both offense and defense, total offensive yards, offensive turnovers, defensive takeaways, offensive penalties, and defensive completion percentage allowed.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># model with only statistically significant variables</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>new_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="st">`</span><span class="at">Overall Pct</span><span class="st">`</span> <span class="sc">~</span> Rushing.Avg_off <span class="sc">+</span> Total.Yds_off <span class="sc">+</span> Turnovers.Tot_off <span class="sc">+</span> Penalties.Yds_off <span class="sc">+</span> Passing.Pct_def <span class="sc">+</span> Rushing.Avg_def <span class="sc">+</span> Turnovers.Tot_def, <span class="at">data =</span> joined_data)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(new_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = `Overall Pct` ~ Rushing.Avg_off + Total.Yds_off + 
+    Turnovers.Tot_off + Penalties.Yds_off + Passing.Pct_def + 
+    Rushing.Avg_def + Turnovers.Tot_def, data = joined_data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.28773 -0.07035 -0.00161  0.07085  0.33518 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)        1.1839573  0.2162376   5.475 2.24e-07 ***
+Rushing.Avg_off    0.0363662  0.0188081   1.934 0.055394 .  
+Total.Yds_off      0.0011338  0.0002451   4.625 9.08e-06 ***
+Turnovers.Tot_off -0.1381686  0.0304036  -4.544 1.27e-05 ***
+Penalties.Yds_off -0.0014952  0.0009398  -1.591 0.114098    
+Passing.Pct_def   -0.0109688  0.0028115  -3.901 0.000154 ***
+Rushing.Avg_def   -0.1069913  0.0147168  -7.270 3.25e-11 ***
+Turnovers.Tot_def  0.0948505  0.0303611   3.124 0.002210 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.1147 on 127 degrees of freedom
+  (3 observations deleted due to missingness)
+Multiple R-squared:  0.7037,    Adjusted R-squared:  0.6873 
+F-statistic: 43.08 on 7 and 127 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
 </section>
 </section>
 <section id="results" class="level1">
 <h1>3. Results</h1>
-</section>
+<p>The results of our analysis brings out some pretty interesting results that show the relationship of how a college football team performs and team statistics for every team. Exploratory data analysis methods such as Grubbs tests, linear regression models and data visualizations, were used to find and identify outliers, look for statistically significant football stats, and see how the data is shaped to see if there are any obvious trends.</p>
+<p>Findings from Grubbs tests helped us identify outliers for these statistics from different college football teams. Colorado State is a massive outlier when it comes to defensive points per game. They gave up over 47 points per game on defense. Giving up that many points per game is a losing formula. Below is their 2026 schedule.</p>
+<div style="text-align: center;">
+<p><strong>Colorado State’s Games This Season</strong></p>
+<p><img src="colorado_state_schedule.png" class="img-fluid"></p>
+<p>After removing the insignificant variables and refitting the model, the adjusted R² increased from 67.75% to 68.73%. This means that our final model explains 68.73% of the variation in wins among college football teams. This is a fairly strong result, especially considering the inherent uncertainty and unpredictability of football and sports in general.</p>
 <section id="conclusion" class="level1">
 <h1>4. Conclusion</h1>
+<p>The goal of this analysis was to find statistics in college football that are most impactful in predicting a team’s success in terms of wins and losses. Many relationships between offensive and defensive statistics were found to have large impacts on total wins (outside of some outliers). Passing yards had a positive relationship with total wins. Although for teams like Army and Air Force who both average under 100 passing yards a game can still find ways to win games. Looking at AP Poll ranks, passing productions does not seem to have a very strong relationship with ranking higher. On the flip side a stronger rushing attack does tend to have a slight impact on how high a team ranks, with almost all of the top 10 having over 174 rush yards per game. On the other side of the ball, having a strong defense does seem to lead to having a higher ranking with 7 of the top ten teams allowing under 18 points per game. Last visualization shows that having a higher Preseason AP Poll Rank doesn’t lead to more wins with the biggest outlier being 20th ranked Indiana going 16-0 and winning the national championship in 2025.</p>
+<p>In addition to these findings, our multiple linear regression model helped identify which offensive and defensive statistics were the strongest predictors of team win percentage. The final model explained 68.73% of the variation in win percentage, suggesting that the statistics we analyzed do a relatively good job of explaining differences in team success. However, the remaining unexplained variation highlights how difficult it is to predict success in college football using statistics alone. Factors such as injuries, coaching, and other unpredictable aspects of the game can also influence a team’s performance.</p>
+<p>Further model analysis could explore alternative approaches, such as binomial or beta regression, which may be better suited for predicting win percentages. Unlike standard multiple linear regression, these approaches account for the bounded nature of win percentages, which must fall between 0 and 1. This is a limitation of our current model, as linear regression can produce predictions outside of this range.</p>
+<p>Overall, our modeling results reinforce many of the relationships found throughout our EDA in showing that no combination of statistics can fully account for the uncertainty of college football.</p>
+</section>
+</div>
 </section>
 
 </main>
