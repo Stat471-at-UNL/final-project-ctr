@@ -16,6 +16,21 @@ format:
 
 # 4. Exploratory Data Analysis
 
+```{r}
+cfb_outlier = cfb %>%
+  mutate(Highlight = ifelse(`Def Points Per Game` > 47, "Outlier", "Normal"))
+
+ggplot(data = cfb_outlier, aes(x = `Off Points Per Game`, y = `Def Points Per Game`, color = Highlight)) +
+  geom_point() +
+  geom_text_repel(aes(label = ifelse(Highlight == "Outlier", School, "")), show.legend = FALSE) +
+  labs(title = "Colorado State's High-Powered Offense Comes With Defensive Struggles",
+       x = "Offensive Points Per Game",
+       y = "Defensive Points Per Game") +
+  scale_color_manual(values = c("Outlier" = "red", "Normal" = "grey")) +
+  theme_bw() +
+  theme(plot.title = element_text(face = "bold"))
+```
+
 # 5. Modeling
 
 # 6. Conclusion
