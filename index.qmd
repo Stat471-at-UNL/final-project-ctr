@@ -321,18 +321,36 @@ cfb_2026_defense <- cfb_2026 |>
 
 ## 2.3 Exploratory Data Analysis
 
+After the data was in a workable format, we investigated potential anomalies using the Grubbs test at significance level /alpha = 0.05. The following variables had a significant outlier:
+
+Defensive Points per Game (p-value = 0.029)
+Rushing Yards per Game (p-value = 0.002)
+Turnovers (p-value = 0.026)
+Total Yards (p-value = 0.006)
+Penalty Yards (p-value = 0.032)
+
 ```{r}
 #| warning: false
 library(outliers)
 library(ggrepel)
 
+# statistically significant outliers
+grubbs.test(cfb$`Def Points Per Game`)
+grubbs.test(cfb_2026_offense$Rushing.Yds)
+grubbs.test(cfb_2026_defense$Turnovers.Tot)
+grubbs.test(cfb_2026_defense$Total.Yds)
+grubbs.test(cfb_2026_defense$Penalties.Yds)
 ```
+
+The school which held the defensive points per game outlier was Colorado State, which observed an average of 47.8 points. Looking at the school relative to the others with inclusion of offensive points, we see that Colorado State games tend to be a lot higher scoring on both sides. Typically, there is a negative correlation between offensive and defensive points.
 
 
 ```{r}
+# making highlight variable for graph identification
 cfb_outlier = cfb %>%
   mutate(Highlight = ifelse(`Def Points Per Game` > 47, "Outlier", "Normal"))
 
+# Colorado State University Def Points outlier
 ggplot(data = cfb_outlier, aes(x = `Off Points Per Game`, y = `Def Points Per Game`, color = Highlight)) +
   geom_point() +
   geom_text_repel(aes(label = ifelse(Highlight == "Outlier", School, "")), show.legend = FALSE) +
@@ -343,6 +361,39 @@ ggplot(data = cfb_outlier, aes(x = `Off Points Per Game`, y = `Def Points Per Ga
   theme_bw() +
   theme(plot.title = element_text(face = "bold"))
 ```
+
+Investigating the Grubbs test for rushing yards per game being statistically significant a scatter plot was made with rushing yards per game on the x-axis and passing yards per game in the y-axis. Below is that plot.
+
+Plot
+
+This plot shows four teams that stand out as clear outliers compared to the rest of the pack. Army, Navy, Air Force and Rice are all college football teams that seem to only run the ball on offense. Three out of the four teams average under 100 passing yards per game while all four average over 250 rushing yards per game with the military teams all averaging 300+. Every other team under 150 passing yards per game averaged less than 200 rushing yards per game. This makes sense for the military teams but Rice is a surprise. But does having that few passing yards and that many rushing yards lead to wins or does it make being a one dimensional team harder to get wins.
+
+Plot
+
+This plot shows passing yards per game on the x-axis and total wins on the y-axis. Looking at this plot there is a pretty clear positive correlation between passing yards per game and total wins. Most teams with fewer passing yards tend to have less wins outside of 2 major outliers. Army and Air Force show up again having fewer than 100 passing yards. At that level they should be around 3 to 4 wins. Army has 6 wins while Air Force has 9 wins on the year. That is way above the predicted wins line. 
+
+In college football the AP Poll is the main way teams are given rankings to show how well they play and how good of a team they are. Some teams might have a high powered offense that gives them a high ranking and might have stiff defenses that makes them better. Below are some comparisons between different statistics and if they have an impact on teams being higher or lower in the AP Poll.
+
+Passing Plot
+
+Above is a plot with passing yards per game on the x-axis and AP Poll Rank on the y-axis. Looking at this plot there doesn't seem to be any strong relationship between pass yards per game and AP Poll Rank outside of 3 teams. Tennessee, Iowa, and New Mexico being in the AP Poll top 25 while having less than 200 passing yards per game (Tennessee and New Mexico under 150) is very surprising. Rushing yards per game may tell a different story and show way these teams are in the AP top 25.
+
+Rushing Plot
+
+The plot with rushing yards on the x-axis instead of passing yards does seem to have a positive relationship between AP Poll Rank and rushing yards per game. Generally the teams with more rushing yards per game are higher on the poll, with a few exceptions. Nine out of the ten teams in the top ten of the AP Poll average around 175 yards per game or more (outside of Texas). 
+
+Defense is also a big part of how a team succeeds. Lets see how defensive points allowed per game has an affect on the AP Poll Rankings. 
+
+Defense Plot
+
+There seems to be a clear relationship between the strong teams and a good defense. The teams higher on the AP Poll tend to have a very low amount of points given up per game. Teams with higher points allowed tend to be lower on the AP Poll. Seven of the top ten teams have less than 18 points allowed per game. 
+
+Now does having a higher AP Poll rank preseason lead to more wins. Below is a plot that shows that relationship. 
+
+Rank Plot
+
+This plot doesn't have much of a relationship between preseason rank and total wins. The only and biggest outlier is Indiana in 2025 where they went 16-0 and won the national championship and a historic turnaround for the program.
+
 
 # 3. Results
 
