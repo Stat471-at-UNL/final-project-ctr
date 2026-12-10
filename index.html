@@ -422,7 +422,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="exploratory-data-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="exploratory-data-analysis">2.3 Exploratory Data Analysis</h2>
-<p>After the data was in a workable format, we investigated potential anomalies using the Grubbs test at significance level /alpha = 0.05. The following variables had a significant outlier:</p>
+<p>After the data was in a workable format, we investigated potential anomalies using the Grubbs test at significance level = 0.05. The following variables had a significant outlier:</p>
 <p>Defensive Points per Game (p-value = 0.029) Rushing Yards per Game (p-value = 0.002) Turnovers (p-value = 0.026) Total Yards (p-value = 0.006) Penalty Yards (p-value = 0.032)</p>
 <div class="cell">
 <details class="code-fold">
@@ -464,6 +464,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </figure>
 </div>
 </div>
+</div>
+<p>For perspective, the following is the final scoring of their 2026 season.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="colorado_state_schedule.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:40.0%"></p>
+</figure>
 </div>
 <p>Investigating the Grubbs test for rushing yards per game being statistically significant a scatter plot was made with rushing yards per game on the x-axis and passing yards per game in the y-axis. Below is that plot.</p>
 <div class="cell">
@@ -687,7 +693,7 @@ Multiple R-squared:  0.7305,    Adjusted R-squared:  0.6775
 F-statistic:  13.8 on 22 and 112 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
-<p>However, not every variable may have a significant impact on the wins. Those which are not will be removed (/alpha = 0.05), leaving average yards per rushing attempt for both offense and defense, total offensive yards, offensive turnovers, defensive takeaways, offensive penalties, and defensive completion percentage allowed.</p>
+<p>However, not every variable may have a significant impact on the wins. Those which are not will be removed (= 0.05), leaving average yards per rushing attempt for both offense and defense, total offensive yards, offensive turnovers, defensive takeaways, offensive penalties, and defensive completion percentage allowed.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -731,19 +737,15 @@ F-statistic: 43.08 on 7 and 127 DF,  p-value: &lt; 2.2e-16</code></pre>
 <section id="results" class="level1">
 <h1>3. Results</h1>
 <p>The results of our analysis brings out some pretty interesting results that show the relationship of how a college football team performs and team statistics for every team. Exploratory data analysis methods such as Grubbs tests, linear regression models and data visualizations, were used to find and identify outliers, look for statistically significant football stats, and see how the data is shaped to see if there are any obvious trends.</p>
-<p>Findings from Grubbs tests helped us identify outliers for these statistics from different college football teams. Colorado State is a massive outlier when it comes to defensive points per game. They gave up over 47 points per game on defense. Giving up that many points per game is a losing formula. Below is their 2026 schedule.</p>
-<div style="text-align: center;">
-<p><strong>Colorado State’s Games This Season</strong></p>
-<p><img src="colorado_state_schedule.png" class="img-fluid"></p>
+<p>Findings from Grubbs tests helped us identify outliers for these statistics from different college football teams. For example, Colorado State is a massive outlier when it comes to defensive points per game. They gave up over 47 points per game on defense. Giving up that many points per game is a losing formula. Below is their 2026 schedule.</p>
 <p>After removing the insignificant variables and refitting the model, the adjusted R² increased from 67.75% to 68.73%. This means that our final model explains 68.73% of the variation in wins among college football teams. This is a fairly strong result, especially considering the inherent uncertainty and unpredictability of football and sports in general.</p>
+</section>
 <section id="conclusion" class="level1">
 <h1>4. Conclusion</h1>
 <p>The goal of this analysis was to find statistics in college football that are most impactful in predicting a team’s success in terms of wins and losses. Many relationships between offensive and defensive statistics were found to have large impacts on total wins (outside of some outliers). Passing yards had a positive relationship with total wins. Although for teams like Army and Air Force who both average under 100 passing yards a game can still find ways to win games. Looking at AP Poll ranks, passing productions does not seem to have a very strong relationship with ranking higher. On the flip side a stronger rushing attack does tend to have a slight impact on how high a team ranks, with almost all of the top 10 having over 174 rush yards per game. On the other side of the ball, having a strong defense does seem to lead to having a higher ranking with 7 of the top ten teams allowing under 18 points per game. Last visualization shows that having a higher Preseason AP Poll Rank doesn’t lead to more wins with the biggest outlier being 20th ranked Indiana going 16-0 and winning the national championship in 2025.</p>
 <p>In addition to these findings, our multiple linear regression model helped identify which offensive and defensive statistics were the strongest predictors of team win percentage. The final model explained 68.73% of the variation in win percentage, suggesting that the statistics we analyzed do a relatively good job of explaining differences in team success. However, the remaining unexplained variation highlights how difficult it is to predict success in college football using statistics alone. Factors such as injuries, coaching, and other unpredictable aspects of the game can also influence a team’s performance.</p>
 <p>Further model analysis could explore alternative approaches, such as binomial or beta regression, which may be better suited for predicting win percentages. Unlike standard multiple linear regression, these approaches account for the bounded nature of win percentages, which must fall between 0 and 1. This is a limitation of our current model, as linear regression can produce predictions outside of this range.</p>
 <p>Overall, our modeling results reinforce many of the relationships found throughout our EDA in showing that no combination of statistics can fully account for the uncertainty of college football.</p>
-</section>
-</div>
 </section>
 
 </main>
