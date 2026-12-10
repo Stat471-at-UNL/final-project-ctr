@@ -323,11 +323,11 @@ cfb_2026_defense <- cfb_2026 |>
 
 After the data was in a workable format, we investigated potential anomalies using the Grubbs test at significance level $\alpha = 0.05$. The following variables had a significant outlier:
 
-Defensive Points per Game (p-value = 0.029)
-Rushing Yards per Game (p-value = 0.002)
-Turnovers (p-value = 0.026)
-Total Yards (p-value = 0.006)
-Penalty Yards (p-value = 0.032)
+- Defensive Points per Game (p-value = 0.029)
+- Rushing Yards per Game (p-value = 0.002)
+- Turnovers (p-value = 0.026)
+- Total Yards (p-value = 0.006)
+- Penalty Yards (p-value = 0.032)
 
 ```{r}
 #| warning: false
